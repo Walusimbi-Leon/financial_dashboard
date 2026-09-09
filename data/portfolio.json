@@ -1,0 +1,153 @@
+{
+  "lastUpdated": "2026-09-09T13:00:00Z",
+  "currency": "USD",
+  "summary": {
+    "totalPortfolioWorth": 0,
+    "currentMonthlySpend": 0,
+    "lifetimeRevenue": 0,
+    "productCount": 0,
+    "note": "All values are estimates of development effort / potential market value. Most products are free to users. Revenue comes only from voluntary Paystack donations."
+  },
+  "spending": {
+    "currentMonthly": 0,
+    "items": [
+      {
+        "name": "GitHub Actions",
+        "cost": 0,
+        "note": "Free for public repos"
+      },
+      {
+        "name": "OpenCode / free AI models",
+        "cost": 0,
+        "note": "Free tier / free models used for generation"
+      },
+      {
+        "name": "Cloudflare Workers + Pages",
+        "cost": 0,
+        "note": "Free plan currently sufficient"
+      },
+      {
+        "name": "Vercel",
+        "cost": 0,
+        "note": "Free hobby plan"
+      },
+      {
+        "name": "Firebase (RTDB / Auth / Hosting)",
+        "cost": 0,
+        "note": "Spark (free) plan"
+      },
+      {
+        "name": "Discord Activities / Bots",
+        "cost": 0,
+        "note": "Free"
+      },
+      {
+        "name": "Domains / other paid services",
+        "cost": 0,
+        "note": "None yet"
+      }
+    ],
+    "total": 0
+  },
+  "futurePlans": [
+    {
+      "item": "Paid OpenCode / higher-tier AI models",
+      "estimatedMonthly": 20,
+      "trigger": "When free limits become a bottleneck for daily writing + generation",
+      "priority": "High"
+    },
+    {
+      "item": "Cloudflare paid plan (Workers / Pages / R2)",
+      "estimatedMonthly": 5,
+      "trigger": "When request volume or storage exceeds free quotas",
+      "priority": "Medium"
+    },
+    {
+      "item": "Custom domains + email",
+      "estimatedMonthly": 12,
+      "trigger": "When branding needs a professional domain",
+      "priority": "Medium"
+    },
+    {
+      "item": "Paystack / payment fees buffer",
+      "estimatedMonthly": 0,
+      "trigger": "Already handled by Paystack fees on donations",
+      "priority": "Low"
+    },
+    {
+      "item": "Other infrastructure (databases, monitoring)",
+      "estimatedMonthly": 10,
+      "trigger": "As product complexity grows",
+      "priority": "Low"
+    }
+  ],
+  "revenue": {
+    "source": "Paystack",
+    "supportPage": "https://walusimbi-leon1.github.io/voice-support/",
+    "lifetimeTotal": 0,
+    "currency": "USD",
+    "note": "Only revenue stream. Values are manually or API-updated. Set PAYSTACK_SECRET_KEY secret for automatic pulls. Currently showing placeholder until live data is connected.",
+    "recent": []
+  },
+  "products": {
+    "games": [
+      { "name": "Trivia Rumble Elite", "repo": "trivia-rumble-4", "estimatedWorth": 4500, "type": "Discord Activity + Web", "status": "Live" },
+      { "name": "Bible Game / Bible Trivia", "repo": "bible-game", "estimatedWorth": 3800, "type": "Multiplayer (Discord/Telegram/Web)", "status": "Live" },
+      { "name": "Quran Trivia", "repo": "quran-trivia", "estimatedWorth": 3200, "type": "Discord Activity", "status": "Live" },
+      { "name": "Islamic Trivia", "repo": "islamic-trivia", "estimatedWorth": 2800, "type": "Discord Activity", "status": "Live" },
+      { "name": "English Trivia", "repo": "english-trivia", "estimatedWorth": 2800, "type": "Discord Activity + Web", "status": "Live" },
+      { "name": "SnakeWorld", "repo": "snakeworld1", "estimatedWorth": 3500, "type": "Multiplayer browser + Discord", "status": "Live" },
+      { "name": "Brick Breaker", "repo": "brick-breaker", "estimatedWorth": 2500, "type": "Canvas arcade + Discord", "status": "Live" },
+      { "name": "Water Fill", "repo": "water-fill", "estimatedWorth": 2200, "type": "Physics puzzle", "status": "Live" },
+      { "name": "Dice Arena", "repo": "dice-arena", "estimatedWorth": 2000, "type": "Push-your-luck multiplayer", "status": "Live" },
+      { "name": "Bluff Dice (Liar's Dice)", "repo": "bluff-dice", "estimatedWorth": 1800, "type": "Discord Activity", "status": "Live" },
+      { "name": "Pop Party / Pop the Balloon", "repo": "pop-party", "estimatedWorth": 1600, "type": "Social Discord game", "status": "Live" },
+      { "name": "Casino Night / YouBet slots", "repo": "casino", "estimatedWorth": 3000, "type": "Discord Activity + Web", "status": "Live" },
+      { "name": "Voice Vibes", "repo": "voice-vibes", "estimatedWorth": 4000, "type": "Global Pictionary-style", "status": "Live" },
+      { "name": "YouTrivia", "repo": "youtrivia", "estimatedWorth": 1500, "type": "Trivia platform", "status": "Live" },
+      { "name": "Truth or Dare", "repo": "Truth-or-Dare", "estimatedWorth": 1200, "type": "Discord party game", "status": "Live" },
+      { "name": "YouPlay", "repo": "youplay", "estimatedWorth": 2500, "type": "Multiplayer platform", "status": "Live" }
+    ],
+    "books": [
+      { "name": "Whispers of Destiny", "repo": "whispers-of-destiny", "estimatedWorth": 800, "type": "Love novel", "status": "Published" },
+      { "name": "Letters I Never Sent", "repo": "letters-i-never-sent", "estimatedWorth": 800, "type": "Love novel", "status": "Published" },
+      { "name": "Under the Acacia Tree", "repo": "under-the-acacia-tree", "estimatedWorth": 800, "type": "Love novel", "status": "Published" },
+      { "name": "Beyond the Horizon", "repo": "beyond-the-horizon", "estimatedWorth": 800, "type": "Love novel", "status": "Published" },
+      { "name": "Dialogues with My Love", "repo": "dialogues-with-my-love", "estimatedWorth": 900, "type": "Love novel (true story)", "status": "Published" },
+      { "name": "Burning Hours (The Taste of You)", "repo": "burning-hours", "estimatedWorth": 850, "type": "International romance", "status": "Published" },
+      { "name": "The Last Telegraph", "repo": "the-last-telegraph", "estimatedWorth": 1200, "type": "Historical fiction", "status": "Published" },
+      { "name": "Neon Confessions", "repo": "neon-confessions", "estimatedWorth": 1100, "type": "Cyberpunk noir", "status": "Published" },
+      { "name": "The Quiet Surgeon", "repo": "the-quiet-surgeon", "estimatedWorth": 1000, "type": "Medical memoir", "status": "Published" },
+      { "name": "Songs of the Savanna", "repo": "songs-of-the-savanna", "estimatedWorth": 950, "type": "Coming-of-age", "status": "Published" },
+      { "name": "The Cartographer of Doubt", "repo": "the-cartographer-of-doubt", "estimatedWorth": 900, "type": "Literary short stories", "status": "Published" },
+      { "name": "Iron and Ink", "repo": "iron-and-ink", "estimatedWorth": 1000, "type": "Historical adventure", "status": "Published" },
+      { "name": "The Garden of Small Gods", "repo": "the-garden-of-small-gods", "estimatedWorth": 950, "type": "Magical realism", "status": "Published" },
+      { "name": "Midnight at the Crossroads", "repo": "midnight-at-the-crossroads", "estimatedWorth": 850, "type": "Romantic comedy", "status": "Published" },
+      { "name": "The Weight of Rain", "repo": "the-weight-of-rain", "estimatedWorth": 700, "type": "Poetry", "status": "Published" },
+      { "name": "The Engineer's Apprentice", "repo": "the-engineers-apprentice", "estimatedWorth": 1100, "type": "Science fiction", "status": "Published" },
+      { "name": "The Architecture of Thought", "repo": "the-architecture-of-thought", "estimatedWorth": 900, "type": "Philosophy", "status": "Published" },
+      { "name": "The Architecture of Stillness", "repo": "architecture-of-stillness", "estimatedWorth": 850, "type": "Philosophy", "status": "Published" },
+      { "name": "The Atlas of Human Feeling", "repo": "atlas-of-feeling", "estimatedWorth": 1000, "type": "Reference / philosophy", "status": "Published" },
+      { "name": "Two Bodies", "repo": "two-bodies", "estimatedWorth": 900, "type": "Book", "status": "Published" },
+      { "name": "Elon Musk biography", "repo": "elon-musk", "estimatedWorth": 1200, "type": "Biography", "status": "Published" },
+      { "name": "MrBeast biography", "repo": "mrbeast", "estimatedWorth": 1100, "type": "Biography", "status": "Published" },
+      { "name": "IShowSpeed biography", "repo": "ishowspeed", "estimatedWorth": 1000, "type": "Biography", "status": "Published" },
+      { "name": "Donald Trump biography", "repo": "donald-trump", "estimatedWorth": 1200, "type": "Biography", "status": "Published" },
+      { "name": "Yoweri Museveni biography", "repo": "museveni", "estimatedWorth": 1000, "type": "Biography", "status": "Published" },
+      { "name": "The Life of Leon Walusimbi", "repo": "the-life-of-leon-walusimbi", "estimatedWorth": 1500, "type": "Autobiography (ongoing)", "status": "Live / Ongoing" },
+      { "name": "SGSS Teachings series + Bible companions", "repo": "various", "estimatedWorth": 2500, "type": "Spiritual / companion books", "status": "Published" }
+    ],
+    "websitesApps": [
+      { "name": "YouBooks", "repo": "youbooks", "estimatedWorth": 3500, "type": "Book discovery platform", "status": "Live" },
+      { "name": "YouAudiobooks / streaming", "repo": "various", "estimatedWorth": 2800, "type": "Audiobook streaming", "status": "Live" },
+      { "name": "YouStream", "repo": "youstream-proxy", "estimatedWorth": 2200, "type": "Video streaming from GitHub", "status": "Live" },
+      { "name": "YouBet", "repo": "youbet", "estimatedWorth": 3000, "type": "Betting / casino platform", "status": "Live" },
+      { "name": "Statistics Dashboard", "repo": "statistics_dashboard", "estimatedWorth": 1800, "type": "Cloudflare analytics dashboard", "status": "Live" },
+      { "name": "Cross-Post Bot + Schedule Bot", "repo": "cross-post-bot", "estimatedWorth": 2000, "type": "Multi-platform automation", "status": "Live" },
+      { "name": "BVM (Bible Verse Memorization)", "repo": "various", "estimatedWorth": 1500, "type": "Educational app", "status": "Live" },
+      { "name": "Portfolio + Support pages", "repo": "portfolio / voice-support", "estimatedWorth": 1200, "type": "Personal + donation sites", "status": "Live" },
+      { "name": "YouSongs / Music player", "repo": "YouSongs7 / music-player", "estimatedWorth": 1800, "type": "Music discovery", "status": "Live" },
+      { "name": "Files converter + other utilities", "repo": "files", "estimatedWorth": 1000, "type": "Utility tools", "status": "Live" }
+    ]
+  }
+}
