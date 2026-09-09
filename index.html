@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💰 SGSS Financial Dashboard</title>
+<style>
+:root {
+  --bg: #0a1628;
+  --card: #12263a;
+  --card2: #1a3348;
+  --border: #2a4a66;
+  --text: #e8f0f8;
+  --muted: #8ba3b8;
+  --gold: #f0c14b;
+  --green: #3ecf8e;
+  --blue: #5b9fd4;
+  --red: #ff7b7b;
+  --purple: #a78bfa;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(900px 500px at 30% -10%, #1a3a5c 0%, var(--bg) 55%) fixed, var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  padding: 24px 16px 48px;
+  line-height: 1.45;
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 28px; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+.sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+.card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+.card .value { font-size: 26px; font-weight: 700; margin-top: 8px; color: var(--gold); }
+.card .value.green { color: var(--green); }
+.card .value.blue { color: var(--blue); }
+.card .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+section { margin-bottom: 32px; }
+h2 { font-size: 18px; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+th {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  background: var(--card2);
+  position: sticky; top: 0;
+}
+td.worth, th.worth { text-align: right; font-variant-numeric: tabular-nums; }
+td.name { font-weight: 600; }
+.badge {
+  display: inline-block;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.prio { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+.prio.high { background: rgba(255,123,123,.15); color: var(--red); }
+.prio.medium { background: rgba(240,193,75,.15); color: var(--gold); }
+.prio.low { background: rgba(62,207,142,.12); color: var(--green); }
+.muted { color: var(--muted); font-size: 12.5px; }
+.note {
+  background: var(--card2);
+  border-left: 3px solid var(--blue);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 12px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💰 SGSS Financial Dashboard</h1>
+  <p class="sub">Portfolio worth · Current spend ($0) · Future plans · Paystack revenue &nbsp;·&nbsp; Updated 09 Sept 2026, 10:52 UTC</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">Total Portfolio Worth</div>
+      <div class="value">$91,550</div>
+      <div class="hint">Estimated development / market value of all products</div>
+    </div>
+    <div class="card">
+      <div class="label">Current Monthly Spend</div>
+      <div class="value green">$0</div>
+      <div class="hint">Everything currently runs on free tiers</div>
+    </div>
+    <div class="card">
+      <div class="label">Lifetime Revenue (Paystack)</div>
+      <div class="value blue">$0</div>
+      <div class="hint">Donations via support page</div>
+    </div>
+    <div class="card">
+      <div class="label">Products Tracked</div>
+      <div class="value" style="color:var(--purple)">53</div>
+      <div class="hint">Games · Books · Websites & Apps</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>🎮 Games <span class="muted" style="font-weight:400;font-size:14px">(16) · $42,900</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="name">🎮 Trivia Rumble Elite</td>
+        <td>Discord Activity + Web</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$4,500</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Bible Game / Bible Trivia</td>
+        <td>Multiplayer (Discord/Telegram/Web)</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$3,800</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Quran Trivia</td>
+        <td>Discord Activity</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$3,200</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Islamic Trivia</td>
+        <td>Discord Activity</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$2,800</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 English Trivia</td>
+        <td>Discord Activity + Web</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$2,800</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 SnakeWorld</td>
+        <td>Multiplayer browser + Discord</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$3,500</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Brick Breaker</td>
+        <td>Canvas arcade + Discord</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$2,500</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Water Fill</td>
+        <td>Physics puzzle</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$2,200</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Dice Arena</td>
+        <td>Push-your-luck multiplayer</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$2,000</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Bluff Dice (Liar's Dice)</td>
+        <td>Discord Activity</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$1,800</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Pop Party / Pop the Balloon</td>
+        <td>Social Discord game</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$1,600</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Casino Night / YouBet slots</td>
+        <td>Discord Activity + Web</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$3,000</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Voice Vibes</td>
+        <td>Global Pictionary-style</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$4,000</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 YouTrivia</td>
+        <td>Trivia platform</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$1,500</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 Truth or Dare</td>
+        <td>Discord party game</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 YouPlay</td>
+        <td>Multiplayer platform</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$2,500</td>
+      </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>📚 Books <span class="muted" style="font-weight:400;font-size:14px">(27) · $28,250</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Title</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="name">📖 Whispers of Destiny</td>
+        <td>Love novel</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$800</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Letters I Never Sent</td>
+        <td>Love novel</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$800</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Under the Acacia Tree</td>
+        <td>Love novel</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$800</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Beyond the Horizon</td>
+        <td>Love novel</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$800</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Dialogues with My Love</td>
+        <td>Love novel (true story)</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$900</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Burning Hours (The Taste of You)</td>
+        <td>International romance</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$850</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Last Telegraph</td>
+        <td>Historical fiction</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Neon Confessions</td>
+        <td>Cyberpunk noir</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,100</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Quiet Surgeon</td>
+        <td>Medical memoir</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,000</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Songs of the Savanna</td>
+        <td>Coming-of-age</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$950</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Cartographer of Doubt</td>
+        <td>Literary short stories</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$900</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Iron and Ink</td>
+        <td>Historical adventure</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,000</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Garden of Small Gods</td>
+        <td>Magical realism</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$950</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Midnight at the Crossroads</td>
+        <td>Romantic comedy</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$850</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Weight of Rain</td>
+        <td>Poetry</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$700</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Engineer's Apprentice</td>
+        <td>Science fiction</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,100</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Architecture of Thought</td>
+        <td>Philosophy</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$900</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Architecture of Stillness</td>
+        <td>Philosophy</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$850</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Atlas of Human Feeling</td>
+        <td>Reference / philosophy</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,000</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Two Bodies</td>
+        <td>Book</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$900</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Elon Musk biography</td>
+        <td>Biography</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">📖 MrBeast biography</td>
+        <td>Biography</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,100</td>
+      </tr>
+      <tr>
+        <td class="name">📖 IShowSpeed biography</td>
+        <td>Biography</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,000</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Donald Trump biography</td>
+        <td>Biography</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">📖 Yoweri Museveni biography</td>
+        <td>Biography</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$1,000</td>
+      </tr>
+      <tr>
+        <td class="name">📖 The Life of Leon Walusimbi</td>
+        <td>Autobiography (ongoing)</td>
+        <td><span class="badge">Live / Ongoing</span></td>
+        <td class="worth">$1,500</td>
+      </tr>
+      <tr>
+        <td class="name">📖 SGSS Teachings series + Bible companions</td>
+        <td>Spiritual / companion books</td>
+        <td><span class="badge">Published</span></td>
+        <td class="worth">$2,500</td>
+      </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>🌐 Websites & Apps <span class="muted" style="font-weight:400;font-size:14px">(10) · $20,400</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="name">🌐 YouBooks</td>
+        <td>Book discovery platform</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$3,500</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 YouAudiobooks / streaming</td>
+        <td>Audiobook streaming</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$2,800</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 YouStream</td>
+        <td>Video streaming from GitHub</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$2,200</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 YouBet</td>
+        <td>Betting / casino platform</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$3,000</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 Statistics Dashboard</td>
+        <td>Cloudflare analytics dashboard</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$1,800</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 Cross-Post Bot + Schedule Bot</td>
+        <td>Multi-platform automation</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$2,000</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 BVM (Bible Verse Memorization)</td>
+        <td>Educational app</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$1,500</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 Portfolio + Support pages</td>
+        <td>Personal + donation sites</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 YouSongs / Music player</td>
+        <td>Music discovery</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$1,800</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 Files converter + other utilities</td>
+        <td>Utility tools</td>
+        <td><span class="badge">Live</span></td>
+        <td class="worth">$1,000</td>
+      </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section>
+      <h2>💸 Current Spending</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th class="worth">Cost</th><th>Note</th></tr></thead>
+          <tbody>
+      <tr>
+        <td>GitHub Actions</td>
+        <td class="worth">$0</td>
+        <td class="muted">Free for public repos</td>
+      </tr>
+      <tr>
+        <td>OpenCode / free AI models</td>
+        <td class="worth">$0</td>
+        <td class="muted">Free tier / free models used for generation</td>
+      </tr>
+      <tr>
+        <td>Cloudflare Workers + Pages</td>
+        <td class="worth">$0</td>
+        <td class="muted">Free plan currently sufficient</td>
+      </tr>
+      <tr>
+        <td>Vercel</td>
+        <td class="worth">$0</td>
+        <td class="muted">Free hobby plan</td>
+      </tr>
+      <tr>
+        <td>Firebase (RTDB / Auth / Hosting)</td>
+        <td class="worth">$0</td>
+        <td class="muted">Spark (free) plan</td>
+      </tr>
+      <tr>
+        <td>Discord Activities / Bots</td>
+        <td class="worth">$0</td>
+        <td class="muted">Free</td>
+      </tr>
+      <tr>
+        <td>Domains / other paid services</td>
+        <td class="worth">$0</td>
+        <td class="muted">None yet</td>
+      </tr></tbody>
+        </table>
+      </div>
+      <p class="note">All tools we use today (GitHub Actions, free OpenCode models, Cloudflare free plan, Vercel, Firebase Spark, Discord, etc.) cost <strong>$0</strong>.</p>
+    </section>
+
+    <section>
+      <h2>🗺️ Future Spending Plans</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Est. Monthly</th><th>Trigger</th><th>Priority</th></tr></thead>
+          <tbody>
+      <tr>
+        <td>Paid OpenCode / higher-tier AI models</td>
+        <td>$20/mo</td>
+        <td>When free limits become a bottleneck for daily writing + generation</td>
+        <td><span class="prio high">High</span></td>
+      </tr>
+      <tr>
+        <td>Cloudflare paid plan (Workers / Pages / R2)</td>
+        <td>$5/mo</td>
+        <td>When request volume or storage exceeds free quotas</td>
+        <td><span class="prio medium">Medium</span></td>
+      </tr>
+      <tr>
+        <td>Custom domains + email</td>
+        <td>$12/mo</td>
+        <td>When branding needs a professional domain</td>
+        <td><span class="prio medium">Medium</span></td>
+      </tr>
+      <tr>
+        <td>Paystack / payment fees buffer</td>
+        <td>$0/mo</td>
+        <td>Already handled by Paystack fees on donations</td>
+        <td><span class="prio low">Low</span></td>
+      </tr>
+      <tr>
+        <td>Other infrastructure (databases, monitoring)</td>
+        <td>$10/mo</td>
+        <td>As product complexity grows</td>
+        <td><span class="prio low">Low</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <h2>💳 Revenue — Paystack</h2>
+    <div class="cards" style="margin-bottom:12px">
+      <div class="card">
+        <div class="label">Lifetime donations</div>
+        <div class="value blue">$0</div>
+      </div>
+      <div class="card">
+        <div class="label">Support page</div>
+        <div class="value" style="font-size:16px;margin-top:10px">
+          <a href="https://walusimbi-leon1.github.io/voice-support/" target="_blank" rel="noopener">Open support / donate →</a>
+        </div>
+      </div>
+    </div>
+    <p class="note">Only revenue stream. Values are manually or API-updated. Set PAYSTACK_SECRET_KEY secret for automatic pulls. Currently showing placeholder until live data is connected.<br>
+    This is currently the <strong>only</strong> revenue stream from all SGSS products. To show live totals, add the <code>PAYSTACK_SECRET_KEY</code> repository secret and the weekly Action can pull real transaction data.</p>
+  </section>
+
+  <footer>
+    SGSS · Walusimbi Leon · Generated 09 Sept 2026, 10:52 UTC ·
+    <a href="https://github.com/Walusimbi-Leon1/financial_dashboard">Source</a> ·
+    Data driven by <code>data/portfolio.json</code>
+  </footer>
+</div>
+</body>
+</html>
