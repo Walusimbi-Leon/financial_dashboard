@@ -15,16 +15,20 @@ const data = JSON.parse(raw);
 
 const games = data.products.games || [];
 const books = data.products.books || [];
-const sites = data.products.websitesApps || [];
+const websites = data.products.websites || [];
+const androidApps = data.products.androidApps || [];
+const windowsApps = data.products.windowsApps || [];
 const media = data.products.mediaChannels || [];
 
 const sum = (arr) => arr.reduce((s, p) => s + (Number(p.estimatedWorth) || 0), 0);
 const gamesWorth = sum(games);
 const booksWorth = sum(books);
-const sitesWorth = sum(sites);
+const websitesWorth = sum(websites);
+const androidWorth = sum(androidApps);
+const windowsWorth = sum(windowsApps);
 const mediaWorth = sum(media);
-const totalWorth = gamesWorth + booksWorth + sitesWorth + mediaWorth;
-const productCount = games.length + books.length + sites.length + media.length;
+const totalWorth = gamesWorth + booksWorth + websitesWorth + androidWorth + windowsWorth + mediaWorth;
+const productCount = games.length + books.length + websites.length + androidApps.length + windowsApps.length + media.length;
 
 data.summary.totalPortfolioWorth = totalWorth;
 data.summary.productCount = productCount;
@@ -64,17 +68,24 @@ function statusClass(status = "") {
   return "badge";
 }
 
-const productRows = (list, emoji) => list.map((p) => {
-  const nameHtml = p.url
-    ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a>`
-    : escapeHtml(p.name);
-  return `      <tr>
+const productRows = (list, emoji, emptyMessage = "No items added yet.") => {
+  if (!list.length) {
+    return `      <tr>
+        <td colspan="4" class="empty-row">${escapeHtml(emptyMessage)}</td>
+      </tr>`;
+  }
+  return list.map((p) => {
+    const nameHtml = p.url
+      ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a>`
+      : escapeHtml(p.name);
+    return `      <tr>
         <td class="name">${emoji} ${nameHtml}</td>
         <td>${escapeHtml(p.type || "")}</td>
         <td><span class="${statusClass(p.status)}">${escapeHtml(p.status || "")}</span></td>
         <td class="worth">${fmt(p.estimatedWorth)}</td>
       </tr>`;
-}).join("\n");
+  }).join("\n");
+};
 
 const planRows = (data.futurePlans || []).map((p) => `      <tr>
         <td>${escapeHtml(p.item)}</td>
@@ -98,6 +109,9 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SGSS Financial Dashboard</title>
+<link rel="icon" type="image/jpeg" href="/favicon.jpeg">
+<link rel="shortcut icon" type="image/jpeg" href="/favicon.jpeg">
+<link rel="apple-touch-icon" href="/favicon.jpeg">
 <style>
 :root {
   --bg: #0a1628;
@@ -123,6 +137,7 @@ body {
 .wrap { max-width: 1120px; margin: 0 auto; }
 .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
 h1 { font-size: 28px; display: flex; align-items: center; gap: 10px; }
+.brand-icon { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
 .env-badge { display: none; font-size: 11px; font-weight: 700; letter-spacing: .6px; padding: 4px 10px; border-radius: 999px; background: rgba(240,193,75,.16); color: var(--gold); border: 1px solid rgba(240,193,75,.4); }
 .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
@@ -138,7 +153,9 @@ h1 { font-size: 28px; display: flex; align-items: center; gap: 10px; }
 .card .value.blue { color: var(--blue); }
 .card .value.red { color: var(--red); }
 .card .hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-.breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+@media (max-width: 900px) { .breakdown { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .breakdown { grid-template-columns: 1fr; } }
 .mini-card { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
 .mini-card .m-label { font-size: 12px; color: var(--muted); }
 .mini-card .m-val { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--text); }
@@ -163,6 +180,7 @@ th {
 }
 td.worth, th.worth { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td.name { font-weight: 600; }
+td.empty-row { text-align: center; color: var(--muted); font-style: italic; padding: 20px 14px; }
 .badge {
   display: inline-block;
   background: var(--card2);
@@ -201,16 +219,16 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
 <body>
 <div class="wrap">
   <div class="title-row">
-    <h1>💰 SGSS Financial Dashboard</h1>
+    <h1><img src="/favicon.jpeg" alt="SGSS Logo" class="brand-icon"> SGSS Financial Dashboard</h1>
     <span id="env-badge" class="env-badge">DEV WORKER ENVIRONMENT</span>
   </div>
-  <p class="sub">Net worth &amp; asset valuation · YouTube channel (@sgss-1) · Amazon &amp; YouBooks books · Apps &amp; games · Spend ($0) &nbsp;·&nbsp; Updated ${fmtDate(data.lastUpdated)}</p>
+  <p class="sub">Net worth &amp; asset valuation · YouTube channel (@sgss-1) · Amazon &amp; YouBooks books · Websites, Android &amp; Windows apps · Spend ($0) &nbsp;·&nbsp; Updated ${fmtDate(data.lastUpdated)}</p>
 
   <div class="cards">
     <div class="card">
       <div class="label">Total Estimated Net Worth</div>
       <div class="value">${fmt(totalWorth)}</div>
-      <div class="hint">Combined value across apps, games, published books &amp; @sgss-1 YouTube</div>
+      <div class="hint">Combined value across websites, apps, games, published books &amp; @sgss-1 YouTube</div>
     </div>
     <div class="card">
       <div class="label">Current Monthly Spend</div>
@@ -225,7 +243,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
     <div class="card">
       <div class="label">Assets &amp; Products Tracked</div>
       <div class="value" style="color:var(--purple)">${productCount}</div>
-      <div class="hint">${games.length} Games · ${sites.length} Apps/Sites · ${books.length} Published Books · ${media.length} YouTube Channel</div>
+      <div class="hint">${games.length} Games · ${websites.length} Websites · ${androidApps.length} Android Apps · ${windowsApps.length} Windows Apps · ${books.length} Books · ${media.length} Channel</div>
     </div>
   </div>
 
@@ -236,9 +254,19 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       <div class="m-sub">${games.length} active Discord &amp; web games</div>
     </div>
     <div class="mini-card">
-      <div class="m-label">🌐 Websites &amp; Apps (${pct(sitesWorth)}%)</div>
-      <div class="m-val">${fmt(sitesWorth)}</div>
-      <div class="m-sub">${sites.length} deployed web, Worker &amp; Android apps</div>
+      <div class="m-label">🌐 Websites (${pct(websitesWorth)}%)</div>
+      <div class="m-val">${fmt(websitesWorth)}</div>
+      <div class="m-sub">${websites.length} deployed web platforms &amp; Workers</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">📱 Android Apps (${pct(androidWorth)}%)</div>
+      <div class="m-val">${fmt(androidWorth)}</div>
+      <div class="m-sub">${androidApps.length} mobile Android applications</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">🪟 Windows Apps (${pct(windowsWorth)}%)</div>
+      <div class="m-val">${fmt(windowsWorth)}</div>
+      <div class="m-sub">${windowsApps.length} desktop apps (upcoming)</div>
     </div>
     <div class="mini-card">
       <div class="m-label">📚 Published Books (${pct(booksWorth)}%)</div>
@@ -284,11 +312,31 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
   </section>
 
   <section>
-    <h2>🌐 Websites &amp; Apps <span class="muted" style="font-weight:400;font-size:14px">(${sites.length}) · ${fmt(sitesWorth)}</span></h2>
+    <h2>🌐 Websites <span class="muted" style="font-weight:400;font-size:14px">(${websites.length}) · ${fmt(websitesWorth)}</span></h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Product</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
-        <tbody>${productRows(sites, "🌐")}</tbody>
+        <thead><tr><th>Website</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>${productRows(websites, "🌐")}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>📱 Android Apps <span class="muted" style="font-weight:400;font-size:14px">(${androidApps.length}) · ${fmt(androidWorth)}</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>App</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>${productRows(androidApps, "📱", "No Android apps included yet.")}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>🪟 Windows Apps <span class="muted" style="font-weight:400;font-size:14px">(${windowsApps.length}) · ${fmt(windowsWorth)}</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>App</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>${productRows(windowsApps, "🪟", "No Windows apps added yet — ready for upcoming desktop releases.")}</tbody>
       </table>
     </div>
   </section>
@@ -355,4 +403,4 @@ if (location.hostname.includes("-dev.")) {
 </html>`;
 
 writeFileSync(join(root, "index.html"), html);
-console.log(`✅ Dashboard generated. Total net worth: ${fmt(totalWorth)} across ${productCount} tracked assets (${books.length} books, ${games.length} games, ${sites.length} apps/sites, ${media.length} YouTube channel).`);
+console.log(`✅ Dashboard generated. Net worth: ${fmt(totalWorth)} across ${productCount} tracked items (${books.length} books, ${games.length} games, ${websites.length} websites, ${androidApps.length} Android apps, ${windowsApps.length} Windows apps, ${media.length} YouTube channel).`);

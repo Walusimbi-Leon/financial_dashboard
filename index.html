@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SGSS Financial Dashboard</title>
+<link rel="icon" type="image/jpeg" href="/favicon.jpeg">
+<link rel="shortcut icon" type="image/jpeg" href="/favicon.jpeg">
+<link rel="apple-touch-icon" href="/favicon.jpeg">
 <style>
 :root {
   --bg: #0a1628;
@@ -29,6 +32,7 @@ body {
 .wrap { max-width: 1120px; margin: 0 auto; }
 .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
 h1 { font-size: 28px; display: flex; align-items: center; gap: 10px; }
+.brand-icon { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
 .env-badge { display: none; font-size: 11px; font-weight: 700; letter-spacing: .6px; padding: 4px 10px; border-radius: 999px; background: rgba(240,193,75,.16); color: var(--gold); border: 1px solid rgba(240,193,75,.4); }
 .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
@@ -44,7 +48,9 @@ h1 { font-size: 28px; display: flex; align-items: center; gap: 10px; }
 .card .value.blue { color: var(--blue); }
 .card .value.red { color: var(--red); }
 .card .hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-.breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+@media (max-width: 900px) { .breakdown { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .breakdown { grid-template-columns: 1fr; } }
 .mini-card { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
 .mini-card .m-label { font-size: 12px; color: var(--muted); }
 .mini-card .m-val { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--text); }
@@ -69,6 +75,7 @@ th {
 }
 td.worth, th.worth { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td.name { font-weight: 600; }
+td.empty-row { text-align: center; color: var(--muted); font-style: italic; padding: 20px 14px; }
 .badge {
   display: inline-block;
   background: var(--card2);
@@ -107,16 +114,16 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
 <body>
 <div class="wrap">
   <div class="title-row">
-    <h1>💰 SGSS Financial Dashboard</h1>
+    <h1><img src="/favicon.jpeg" alt="SGSS Logo" class="brand-icon"> SGSS Financial Dashboard</h1>
     <span id="env-badge" class="env-badge">DEV WORKER ENVIRONMENT</span>
   </div>
-  <p class="sub">Net worth &amp; asset valuation · YouTube channel (@sgss-1) · Amazon &amp; YouBooks books · Apps &amp; games · Spend ($0) &nbsp;·&nbsp; Updated 18 Dec 2026, 12:47 UTC</p>
+  <p class="sub">Net worth &amp; asset valuation · YouTube channel (@sgss-1) · Amazon &amp; YouBooks books · Websites, Android &amp; Windows apps · Spend ($0) &nbsp;·&nbsp; Updated 18 Dec 2026, 13:03 UTC</p>
 
   <div class="cards">
     <div class="card">
       <div class="label">Total Estimated Net Worth</div>
-      <div class="value">$112,000</div>
-      <div class="hint">Combined value across apps, games, published books &amp; @sgss-1 YouTube</div>
+      <div class="value">$112,750</div>
+      <div class="hint">Combined value across websites, apps, games, published books &amp; @sgss-1 YouTube</div>
     </div>
     <div class="card">
       <div class="label">Current Monthly Spend</div>
@@ -130,8 +137,8 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
     </div>
     <div class="card">
       <div class="label">Assets &amp; Products Tracked</div>
-      <div class="value" style="color:var(--purple)">53</div>
-      <div class="hint">18 Games · 21 Apps/Sites · 13 Published Books · 1 YouTube Channel</div>
+      <div class="value" style="color:var(--purple)">56</div>
+      <div class="hint">18 Games · 18 Websites · 6 Android Apps · 0 Windows Apps · 13 Books · 1 Channel</div>
     </div>
   </div>
 
@@ -142,9 +149,19 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       <div class="m-sub">18 active Discord &amp; web games</div>
     </div>
     <div class="mini-card">
-      <div class="m-label">🌐 Websites &amp; Apps (37%)</div>
-      <div class="m-val">$41,600</div>
-      <div class="m-sub">21 deployed web, Worker &amp; Android apps</div>
+      <div class="m-label">🌐 Websites (33%)</div>
+      <div class="m-val">$37,300</div>
+      <div class="m-sub">18 deployed web platforms &amp; Workers</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">📱 Android Apps (4%)</div>
+      <div class="m-val">$5,050</div>
+      <div class="m-sub">6 mobile Android applications</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">🪟 Windows Apps (0%)</div>
+      <div class="m-val">$0</div>
+      <div class="m-sub">0 desktop apps (upcoming)</div>
     </div>
     <div class="mini-card">
       <div class="m-label">📚 Published Books (15%)</div>
@@ -379,10 +396,10 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
   </section>
 
   <section>
-    <h2>🌐 Websites &amp; Apps <span class="muted" style="font-weight:400;font-size:14px">(21) · $41,600</span></h2>
+    <h2>🌐 Websites <span class="muted" style="font-weight:400;font-size:14px">(18) · $37,300</span></h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Product</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <thead><tr><th>Website</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
         <tbody>      <tr>
         <td class="name">🌐 <a href="https://youbooks.walusimbileon1.workers.dev/" target="_blank" rel="noopener">YouBooks Platform</a></td>
         <td>Cloudflare Worker + RTDB editorial web book reader (12 live books)</td>
@@ -445,13 +462,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       </tr>
       <tr>
         <td class="name">🌐 BookAlia</td>
-        <td>Book publishing &amp; manuscript workflow app</td>
-        <td><span class="badge badge-green">Live</span></td>
-        <td class="worth">$1,800</td>
-      </tr>
-      <tr>
-        <td class="name">🌐 YouSongs / Songs Player (Web &amp; Android)</td>
-        <td>Ad-free music player &amp; discovery suite</td>
+        <td>Book publishing &amp; manuscript web platform</td>
         <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$1,800</td>
       </tr>
@@ -469,7 +480,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       </tr>
       <tr>
         <td class="name">🌐 BVM &amp; SGSS Bible / YouSchooling</td>
-        <td>Bible verse memorization, easy-English KJV &amp; educational tools</td>
+        <td>Bible verse memorization, easy-English KJV &amp; educational web tools</td>
         <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$1,500</td>
       </tr>
@@ -486,28 +497,73 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
         <td class="worth">$1,400</td>
       </tr>
       <tr>
-        <td class="name">🌐 YouDate (Android)</td>
-        <td>International cultural dating Android app</td>
-        <td><span class="badge">Active</span></td>
+        <td class="name">🌐 YouSongs Web Player</td>
+        <td>Ad-free web music player &amp; song discovery</td>
+        <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$1,000</td>
-      </tr>
-      <tr>
-        <td class="name">🌐 YouText &amp; Connections &amp; Call (Android)</td>
-        <td>Private SMS/MMS, Contacts &amp; Custom Dialer Android suite</td>
-        <td><span class="badge">Active</span></td>
-        <td class="worth">$1,600</td>
-      </tr>
-      <tr>
-        <td class="name">🌐 SGSS File Manager (Android)</td>
-        <td>Lightweight secure offline Android file manager</td>
-        <td><span class="badge">Active</span></td>
-        <td class="worth">$900</td>
       </tr>
       <tr>
         <td class="name">🌐 Files Converter &amp; Utilities</td>
         <td>File conversion &amp; utility web tools</td>
         <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$1,000</td>
+      </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>📱 Android Apps <span class="muted" style="font-weight:400;font-size:14px">(6) · $5,050</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>App</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>      <tr>
+        <td class="name">📱 <a href="https://github.com/Walusimbi-Leon1/YouDate" target="_blank" rel="noopener">YouDate</a></td>
+        <td>International cultural dating Android app</td>
+        <td><span class="badge">Active</span></td>
+        <td class="worth">$1,000</td>
+      </tr>
+      <tr>
+        <td class="name">📱 <a href="https://github.com/English-Hub1/YouText" target="_blank" rel="noopener">YouText</a></td>
+        <td>Private SMS/MMS messaging Android app</td>
+        <td><span class="badge">Active</span></td>
+        <td class="worth">$900</td>
+      </tr>
+      <tr>
+        <td class="name">📱 <a href="https://github.com/English-Hub1/SGSS-File-Manager" target="_blank" rel="noopener">SGSS File Manager</a></td>
+        <td>Lightweight, secure, offline Android file manager</td>
+        <td><span class="badge">Active</span></td>
+        <td class="worth">$900</td>
+      </tr>
+      <tr>
+        <td class="name">📱 <a href="https://github.com/English-Hub1/Songs-player" target="_blank" rel="noopener">Songs Player</a></td>
+        <td>Lightweight ad-free offline Android music player</td>
+        <td><span class="badge">Active</span></td>
+        <td class="worth">$800</td>
+      </tr>
+      <tr>
+        <td class="name">📱 <a href="https://github.com/English-Hub1/Connections" target="_blank" rel="noopener">Connections</a></td>
+        <td>Android contacts management app</td>
+        <td><span class="badge">Active</span></td>
+        <td class="worth">$750</td>
+      </tr>
+      <tr>
+        <td class="name">📱 <a href="https://github.com/English-Hub1/call" target="_blank" rel="noopener">Call Dialer</a></td>
+        <td>Custom Android dialer customized from FossifyOrg/Phone</td>
+        <td><span class="badge">Active</span></td>
+        <td class="worth">$700</td>
+      </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>🪟 Windows Apps <span class="muted" style="font-weight:400;font-size:14px">(0) · $0</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>App</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>      <tr>
+        <td colspan="4" class="empty-row">No Windows apps added yet — ready for upcoming desktop releases.</td>
       </tr></tbody>
       </table>
     </div>
@@ -628,7 +684,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
   </section>
 
   <footer>
-    SGSS · Walusimbi Leon · Generated 18 Dec 2026, 12:47 UTC ·
+    SGSS · Walusimbi Leon · Generated 18 Dec 2026, 13:03 UTC ·
     <a href="https://github.com/Walusimbi-Leon/financial_dashboard" target="_blank" rel="noopener">Source</a> ·
     Data driven by <code>data/portfolio.json</code>
   </footer>

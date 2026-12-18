@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-18T12:47:42.821Z",
+  "lastUpdated": "2026-12-18T13:03:26.968Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 112000,
+    "totalPortfolioWorth": 112750,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 53,
+    "productCount": 56,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -363,7 +363,7 @@
         "status": "Live"
       }
     ],
-    "websitesApps": [
+    "websites": [
       {
         "name": "YouBooks Platform",
         "repo": "youbooks-platform",
@@ -446,14 +446,7 @@
         "name": "BookAlia",
         "repo": "English-Hub1/BookAlia",
         "estimatedWorth": 1800,
-        "type": "Book publishing & manuscript workflow app",
-        "status": "Live"
-      },
-      {
-        "name": "YouSongs / Songs Player (Web & Android)",
-        "repo": "YouSongs7 / Songs-player",
-        "estimatedWorth": 1800,
-        "type": "Ad-free music player & discovery suite",
+        "type": "Book publishing & manuscript web platform",
         "status": "Live"
       },
       {
@@ -476,7 +469,7 @@
         "name": "BVM & SGSS Bible / YouSchooling",
         "repo": "sgss-bible / youschooling",
         "estimatedWorth": 1500,
-        "type": "Bible verse memorization, easy-English KJV & educational tools",
+        "type": "Bible verse memorization, easy-English KJV & educational web tools",
         "status": "Live"
       },
       {
@@ -496,25 +489,11 @@
         "status": "Live"
       },
       {
-        "name": "YouDate (Android)",
-        "repo": "YouDate",
+        "name": "YouSongs Web Player",
+        "repo": "YouSongs7",
         "estimatedWorth": 1000,
-        "type": "International cultural dating Android app",
-        "status": "Active"
-      },
-      {
-        "name": "YouText & Connections & Call (Android)",
-        "repo": "YouText / Connections / call",
-        "estimatedWorth": 1600,
-        "type": "Private SMS/MMS, Contacts & Custom Dialer Android suite",
-        "status": "Active"
-      },
-      {
-        "name": "SGSS File Manager (Android)",
-        "repo": "SGSS-File-Manager",
-        "estimatedWorth": 900,
-        "type": "Lightweight secure offline Android file manager",
-        "status": "Active"
+        "type": "Ad-free web music player & song discovery",
+        "status": "Live"
       },
       {
         "name": "Files Converter & Utilities",
@@ -523,6 +502,57 @@
         "type": "File conversion & utility web tools",
         "status": "Live"
       }
-    ]
+    ],
+    "androidApps": [
+      {
+        "name": "YouDate",
+        "repo": "YouDate",
+        "url": "https://github.com/Walusimbi-Leon1/YouDate",
+        "estimatedWorth": 1000,
+        "type": "International cultural dating Android app",
+        "status": "Active"
+      },
+      {
+        "name": "YouText",
+        "repo": "English-Hub1/YouText",
+        "url": "https://github.com/English-Hub1/YouText",
+        "estimatedWorth": 900,
+        "type": "Private SMS/MMS messaging Android app",
+        "status": "Active"
+      },
+      {
+        "name": "SGSS File Manager",
+        "repo": "English-Hub1/SGSS-File-Manager",
+        "url": "https://github.com/English-Hub1/SGSS-File-Manager",
+        "estimatedWorth": 900,
+        "type": "Lightweight, secure, offline Android file manager",
+        "status": "Active"
+      },
+      {
+        "name": "Songs Player",
+        "repo": "English-Hub1/Songs-player",
+        "url": "https://github.com/English-Hub1/Songs-player",
+        "estimatedWorth": 800,
+        "type": "Lightweight ad-free offline Android music player",
+        "status": "Active"
+      },
+      {
+        "name": "Connections",
+        "repo": "English-Hub1/Connections",
+        "url": "https://github.com/English-Hub1/Connections",
+        "estimatedWorth": 750,
+        "type": "Android contacts management app",
+        "status": "Active"
+      },
+      {
+        "name": "Call Dialer",
+        "repo": "English-Hub1/call",
+        "url": "https://github.com/English-Hub1/call",
+        "estimatedWorth": 700,
+        "type": "Custom Android dialer customized from FossifyOrg/Phone",
+        "status": "Active"
+      }
+    ],
+    "windowsApps": []
   }
 }
