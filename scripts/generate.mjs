@@ -1,30 +1,30 @@
 #!/usr/bin/env node
 /**
  * Generates a self-contained index.html financial dashboard from data/portfolio.json
- * Deterministic (no external AI required). Optionally enhanced later with big-pickle.
+ * Deterministic (no external AI required).
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import { readFileSync, writeFileSync } from "fs";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = join(__dirname, '..');
-const dataPath = join(root, 'data', 'portfolio.json');
-
-const raw = readFileSync(dataPath, 'utf8');
+const root = join(__dirname, "..");
+const dataPath = join(root, "data", "portfolio.json");
+const raw = readFileSync(dataPath, "utf8");
 const data = JSON.parse(raw);
 
-// Recalculate totals from products
 const games = data.products.games || [];
 const books = data.products.books || [];
 const sites = data.products.websitesApps || [];
+const media = data.products.mediaChannels || [];
 
 const sum = (arr) => arr.reduce((s, p) => s + (Number(p.estimatedWorth) || 0), 0);
 const gamesWorth = sum(games);
 const booksWorth = sum(books);
 const sitesWorth = sum(sites);
-const totalWorth = gamesWorth + booksWorth + sitesWorth;
-const productCount = games.length + books.length + sites.length;
+const mediaWorth = sum(media);
+const totalWorth = gamesWorth + booksWorth + sitesWorth + mediaWorth;
+const productCount = games.length + books.length + sites.length + media.length;
 
 data.summary.totalPortfolioWorth = totalWorth;
 data.summary.productCount = productCount;
@@ -32,45 +32,72 @@ data.summary.currentMonthlySpend = data.spending?.total ?? 0;
 data.summary.lifetimeRevenue = data.revenue?.lifetimeTotal ?? 0;
 data.lastUpdated = new Date().toISOString();
 
-// Persist recalculated numbers
-writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n');
+writeFileSync(dataPath, JSON.stringify(data, null, 2) + "\n");
 
-const fmt = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: data.currency || 'USD', maximumFractionDigits: 0 }).format(n);
-const fmtDate = (iso) => new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC';
+const fmt = (n) => new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: data.currency || "USD",
+  maximumFractionDigits: 0
+}).format(n);
 
-const productRows = (list, emoji) => list.map(p => `
-      <tr>
-        <td class="name">${emoji} ${escapeHtml(p.name)}</td>
-        <td>${escapeHtml(p.type || '')}</td>
-        <td><span class="badge">${escapeHtml(p.status || '')}</span></td>
-        <td class="worth">${fmt(p.estimatedWorth)}</td>
-      </tr>`).join('');
+const fmtDate = (iso) => new Date(iso).toLocaleString("en-GB", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "UTC"
+}) + " UTC";
 
 function escapeHtml(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-const planRows = (data.futurePlans || []).map(p => `
-      <tr>
+function statusClass(status = "") {
+  const s = status.toLowerCase();
+  if (s.includes("amazon")) return "badge badge-gold";
+  if (s.includes("youtube")) return "badge badge-red";
+  if (s.includes("youbooks")) return "badge badge-blue";
+  if (s.includes("channel")) return "badge badge-red";
+  if (s.includes("live")) return "badge badge-green";
+  return "badge";
+}
+
+const productRows = (list, emoji) => list.map((p) => {
+  const nameHtml = p.url
+    ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a>`
+    : escapeHtml(p.name);
+  return `      <tr>
+        <td class="name">${emoji} ${nameHtml}</td>
+        <td>${escapeHtml(p.type || "")}</td>
+        <td><span class="${statusClass(p.status)}">${escapeHtml(p.status || "")}</span></td>
+        <td class="worth">${fmt(p.estimatedWorth)}</td>
+      </tr>`;
+}).join("\n");
+
+const planRows = (data.futurePlans || []).map((p) => `      <tr>
         <td>${escapeHtml(p.item)}</td>
         <td>${fmt(p.estimatedMonthly)}/mo</td>
         <td>${escapeHtml(p.trigger)}</td>
-        <td><span class="prio ${p.priority?.toLowerCase()}">${escapeHtml(p.priority || '')}</span></td>
-      </tr>`).join('');
+        <td><span class="prio ${escapeHtml((p.priority || "").toLowerCase())}">${escapeHtml(p.priority || "")}</span></td>
+      </tr>`).join("\n");
 
-const spendRows = (data.spending?.items || []).map(i => `
-      <tr>
+const spendRows = (data.spending?.items || []).map((i) => `      <tr>
         <td>${escapeHtml(i.name)}</td>
         <td class="worth">${fmt(i.cost)}</td>
-        <td class="muted">${escapeHtml(i.note || '')}</td>
-      </tr>`).join('');
+        <td class="muted">${escapeHtml(i.note || "")}</td>
+      </tr>`).join("\n");
+
+const bookBreakdown = data.summary?.bookBreakdown || {};
+const pct = (part) => totalWorth > 0 ? Math.round((part / totalWorth) * 100) : 0;
 
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>💰 SGSS Financial Dashboard</title>
+<title>SGSS Financial Dashboard</title>
 <style>
 :root {
   --bg: #0a1628;
@@ -93,10 +120,12 @@ body {
   padding: 24px 16px 48px;
   line-height: 1.45;
 }
-.wrap { max-width: 1100px; margin: 0 auto; }
-h1 { font-size: 28px; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+h1 { font-size: 28px; display: flex; align-items: center; gap: 10px; }
+.env-badge { display: none; font-size: 11px; font-weight: 700; letter-spacing: .6px; padding: 4px 10px; border-radius: 999px; background: rgba(240,193,75,.16); color: var(--gold); border: 1px solid rgba(240,193,75,.4); }
 .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
 .card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -107,9 +136,15 @@ h1 { font-size: 28px; margin-bottom: 4px; display: flex; align-items: center; ga
 .card .value { font-size: 26px; font-weight: 700; margin-top: 8px; color: var(--gold); }
 .card .value.green { color: var(--green); }
 .card .value.blue { color: var(--blue); }
-.card .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.card .value.red { color: var(--red); }
+.card .hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.mini-card { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.mini-card .m-label { font-size: 12px; color: var(--muted); }
+.mini-card .m-val { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--text); }
+.mini-card .m-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
 section { margin-bottom: 32px; }
-h2 { font-size: 18px; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+h2 { font-size: 18px; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .table-wrap {
   overflow-x: auto;
   background: var(--card);
@@ -126,7 +161,7 @@ th {
   background: var(--card2);
   position: sticky; top: 0;
 }
-td.worth, th.worth { text-align: right; font-variant-numeric: tabular-nums; }
+td.worth, th.worth { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td.name { font-weight: 600; }
 .badge {
   display: inline-block;
@@ -136,7 +171,12 @@ td.name { font-weight: 600; }
   padding: 2px 9px;
   font-size: 11px;
   color: var(--muted);
+  white-space: nowrap;
 }
+.badge-gold { background: rgba(240,193,75,.14); border-color: rgba(240,193,75,.45); color: var(--gold); }
+.badge-red { background: rgba(255,123,123,.14); border-color: rgba(255,123,123,.45); color: var(--red); }
+.badge-blue { background: rgba(91,159,212,.14); border-color: rgba(91,159,212,.45); color: var(--blue); }
+.badge-green { background: rgba(62,207,142,.12); border-color: rgba(62,207,142,.4); color: var(--green); }
 .prio { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
 .prio.high { background: rgba(255,123,123,.15); color: var(--red); }
 .prio.medium { background: rgba(240,193,75,.15); color: var(--gold); }
@@ -160,58 +200,95 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
 </head>
 <body>
 <div class="wrap">
-  <h1>💰 SGSS Financial Dashboard</h1>
-  <p class="sub">Portfolio worth · Current spend ($0) · Future plans · Paystack revenue &nbsp;·&nbsp; Updated ${fmtDate(data.lastUpdated)}</p>
+  <div class="title-row">
+    <h1>💰 SGSS Financial Dashboard</h1>
+    <span id="env-badge" class="env-badge">DEV WORKER ENVIRONMENT</span>
+  </div>
+  <p class="sub">Net worth &amp; asset valuation · YouTube channel (@sgss-1) · Amazon &amp; YouBooks books · Apps &amp; games · Spend ($0) &nbsp;·&nbsp; Updated ${fmtDate(data.lastUpdated)}</p>
 
   <div class="cards">
     <div class="card">
-      <div class="label">Total Portfolio Worth</div>
+      <div class="label">Total Estimated Net Worth</div>
       <div class="value">${fmt(totalWorth)}</div>
-      <div class="hint">Estimated development / market value of all products</div>
+      <div class="hint">Combined value across apps, games, published books &amp; @sgss-1 YouTube</div>
     </div>
     <div class="card">
       <div class="label">Current Monthly Spend</div>
       <div class="value green">${fmt(data.spending?.total ?? 0)}</div>
-      <div class="hint">Everything currently runs on free tiers</div>
+      <div class="hint">All infrastructure currently operates on free tiers</div>
     </div>
     <div class="card">
       <div class="label">Lifetime Revenue (Paystack)</div>
       <div class="value blue">${fmt(data.revenue?.lifetimeTotal ?? 0)}</div>
-      <div class="hint">Donations via support page</div>
+      <div class="hint">Voluntary support via donate-to-sgss.pages.dev + KDP sales</div>
     </div>
     <div class="card">
-      <div class="label">Products Tracked</div>
+      <div class="label">Assets &amp; Products Tracked</div>
       <div class="value" style="color:var(--purple)">${productCount}</div>
-      <div class="hint">Games · Books · Websites & Apps</div>
+      <div class="hint">${games.length} Games · ${sites.length} Apps/Sites · ${books.length} Published Books · ${media.length} YouTube Channel</div>
     </div>
   </div>
+
+  <div class="breakdown">
+    <div class="mini-card">
+      <div class="m-label">🎮 Games Portfolio (${pct(gamesWorth)}%)</div>
+      <div class="m-val">${fmt(gamesWorth)}</div>
+      <div class="m-sub">${games.length} active Discord &amp; web games</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">🌐 Websites &amp; Apps (${pct(sitesWorth)}%)</div>
+      <div class="m-val">${fmt(sitesWorth)}</div>
+      <div class="m-sub">${sites.length} deployed web, Worker &amp; Android apps</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">📚 Published Books (${pct(booksWorth)}%)</div>
+      <div class="m-val">${fmt(booksWorth)}</div>
+      <div class="m-sub">${bookBreakdown.amazonCount ?? 2} Amazon · ${bookBreakdown.youbooksCount ?? 12} YouBooks · ${bookBreakdown.youtubeFreeCount ?? 4} YouTube free</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">📺 YouTube Channel (${pct(mediaWorth)}%)</div>
+      <div class="m-val">${fmt(mediaWorth)}</div>
+      <div class="m-sub">@sgss-1 · 157 videos · 4,804 views · 14 subs</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>📺 YouTube Channel &amp; Media Assets <span class="muted" style="font-weight:400;font-size:14px">(${media.length}) · ${fmt(mediaWorth)}</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Asset</th><th>Details</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>${productRows(media, "📺")}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>📚 Published Books (Amazon · YouBooks · Free YouTube Audiobooks) <span class="muted" style="font-weight:400;font-size:14px">(${books.length}) · ${fmt(booksWorth)}</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Title</th><th>Edition &amp; Availability</th><th>Distribution</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>${productRows(books, "📖")}</tbody>
+      </table>
+    </div>
+    <p class="note">Only books available on <strong>Amazon</strong> (${bookBreakdown.amazonCount ?? 2}), inside the <strong>YouBooks</strong> app (${bookBreakdown.youbooksCount ?? 12}), or published free as narrated <strong>YouTube audiobooks</strong> (${bookBreakdown.youtubeFreeCount ?? 4}) are counted. Unpublished GitHub-only drafts are excluded.</p>
+  </section>
 
   <section>
     <h2>🎮 Games <span class="muted" style="font-weight:400;font-size:14px">(${games.length}) · ${fmt(gamesWorth)}</span></h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Product</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
-        <tbody>${productRows(games, '🎮')}</tbody>
+        <tbody>${productRows(games, "🎮")}</tbody>
       </table>
     </div>
   </section>
 
   <section>
-    <h2>📚 Books <span class="muted" style="font-weight:400;font-size:14px">(${books.length}) · ${fmt(booksWorth)}</span></h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Title</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
-        <tbody>${productRows(books, '📖')}</tbody>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <h2>🌐 Websites & Apps <span class="muted" style="font-weight:400;font-size:14px">(${sites.length}) · ${fmt(sitesWorth)}</span></h2>
+    <h2>🌐 Websites &amp; Apps <span class="muted" style="font-weight:400;font-size:14px">(${sites.length}) · ${fmt(sitesWorth)}</span></h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Product</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
-        <tbody>${productRows(sites, '🌐')}</tbody>
+        <tbody>${productRows(sites, "🌐")}</tbody>
       </table>
     </div>
   </section>
@@ -225,7 +302,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
           <tbody>${spendRows}</tbody>
         </table>
       </div>
-      <p class="note">All tools we use today (GitHub Actions, free OpenCode models, Cloudflare free plan, Vercel, Firebase Spark, Discord, etc.) cost <strong>$0</strong>.</p>
+      <p class="note">Infrastructure across GitHub Actions, Cloudflare Workers + Pages, Firebase Spark, Vercel, and Discord currently costs <strong>$0/mo</strong>.</p>
     </section>
 
     <section>
@@ -240,31 +317,42 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
   </div>
 
   <section>
-    <h2>💳 Revenue — Paystack</h2>
+    <h2>💳 Revenue — Paystack &amp; Publishing</h2>
     <div class="cards" style="margin-bottom:12px">
       <div class="card">
-        <div class="label">Lifetime donations</div>
+        <div class="label">Lifetime Paystack donations</div>
         <div class="value blue">${fmt(data.revenue?.lifetimeTotal ?? 0)}</div>
       </div>
       <div class="card">
-        <div class="label">Support page</div>
+        <div class="label">Support &amp; Donate Page</div>
         <div class="value" style="font-size:16px;margin-top:10px">
-          <a href="${data.revenue?.supportPage || 'https://walusimbi-leon1.github.io/voice-support/'}" target="_blank" rel="noopener">Open support / donate →</a>
+          <a href="${escapeHtml(data.revenue?.supportPage || "https://donate-to-sgss.pages.dev")}" target="_blank" rel="noopener">donate-to-sgss.pages.dev →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="label">Amazon Author Storefront</div>
+        <div class="value" style="font-size:16px;margin-top:10px">
+          <a href="https://www.amazon.com/author/walusimbileon" target="_blank" rel="noopener">amazon.com/author/walusimbileon →</a>
         </div>
       </div>
     </div>
-    <p class="note">${escapeHtml(data.revenue?.note || '')}<br>
-    This is currently the <strong>only</strong> revenue stream from all SGSS products. To show live totals, add the <code>PAYSTACK_SECRET_KEY</code> repository secret and the weekly Action can pull real transaction data.</p>
+    <p class="note">${escapeHtml(data.revenue?.note || "")}</p>
   </section>
 
   <footer>
     SGSS · Walusimbi Leon · Generated ${fmtDate(data.lastUpdated)} ·
-    <a href="https://github.com/Walusimbi-Leon1/financial_dashboard">Source</a> ·
+    <a href="https://github.com/Walusimbi-Leon/financial_dashboard" target="_blank" rel="noopener">Source</a> ·
     Data driven by <code>data/portfolio.json</code>
   </footer>
 </div>
+<script>
+if (location.hostname.includes("-dev.")) {
+  var b = document.getElementById("env-badge");
+  if (b) b.style.display = "inline-block";
+}
+</script>
 </body>
 </html>`;
 
-writeFileSync(join(root, 'index.html'), html);
-console.log(`✅ Dashboard generated. Total portfolio worth: ${fmt(totalWorth)} across ${productCount} products.`);
+writeFileSync(join(root, "index.html"), html);
+console.log(`✅ Dashboard generated. Total net worth: ${fmt(totalWorth)} across ${productCount} tracked assets (${books.length} books, ${games.length} games, ${sites.length} apps/sites, ${media.length} YouTube channel).`);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>💰 SGSS Financial Dashboard</title>
+<title>SGSS Financial Dashboard</title>
 <style>
 :root {
   --bg: #0a1628;
@@ -26,10 +26,12 @@ body {
   padding: 24px 16px 48px;
   line-height: 1.45;
 }
-.wrap { max-width: 1100px; margin: 0 auto; }
-h1 { font-size: 28px; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+h1 { font-size: 28px; display: flex; align-items: center; gap: 10px; }
+.env-badge { display: none; font-size: 11px; font-weight: 700; letter-spacing: .6px; padding: 4px 10px; border-radius: 999px; background: rgba(240,193,75,.16); color: var(--gold); border: 1px solid rgba(240,193,75,.4); }
 .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
 .card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -40,9 +42,15 @@ h1 { font-size: 28px; margin-bottom: 4px; display: flex; align-items: center; ga
 .card .value { font-size: 26px; font-weight: 700; margin-top: 8px; color: var(--gold); }
 .card .value.green { color: var(--green); }
 .card .value.blue { color: var(--blue); }
-.card .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.card .value.red { color: var(--red); }
+.card .hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.mini-card { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.mini-card .m-label { font-size: 12px; color: var(--muted); }
+.mini-card .m-val { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--text); }
+.mini-card .m-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
 section { margin-bottom: 32px; }
-h2 { font-size: 18px; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+h2 { font-size: 18px; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .table-wrap {
   overflow-x: auto;
   background: var(--card);
@@ -59,7 +67,7 @@ th {
   background: var(--card2);
   position: sticky; top: 0;
 }
-td.worth, th.worth { text-align: right; font-variant-numeric: tabular-nums; }
+td.worth, th.worth { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td.name { font-weight: 600; }
 .badge {
   display: inline-block;
@@ -69,7 +77,12 @@ td.name { font-weight: 600; }
   padding: 2px 9px;
   font-size: 11px;
   color: var(--muted);
+  white-space: nowrap;
 }
+.badge-gold { background: rgba(240,193,75,.14); border-color: rgba(240,193,75,.45); color: var(--gold); }
+.badge-red { background: rgba(255,123,123,.14); border-color: rgba(255,123,123,.45); color: var(--red); }
+.badge-blue { background: rgba(91,159,212,.14); border-color: rgba(91,159,212,.45); color: var(--blue); }
+.badge-green { background: rgba(62,207,142,.12); border-color: rgba(62,207,142,.4); color: var(--green); }
 .prio { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
 .prio.high { background: rgba(255,123,123,.15); color: var(--red); }
 .prio.medium { background: rgba(240,193,75,.15); color: var(--gold); }
@@ -93,374 +106,407 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
 </head>
 <body>
 <div class="wrap">
-  <h1>💰 SGSS Financial Dashboard</h1>
-  <p class="sub">Portfolio worth · Current spend ($0) · Future plans · Paystack revenue &nbsp;·&nbsp; Updated 9 Sept 2026, 11:03 UTC</p>
+  <div class="title-row">
+    <h1>💰 SGSS Financial Dashboard</h1>
+    <span id="env-badge" class="env-badge">DEV WORKER ENVIRONMENT</span>
+  </div>
+  <p class="sub">Net worth &amp; asset valuation · YouTube channel (@sgss-1) · Amazon &amp; YouBooks books · Apps &amp; games · Spend ($0) &nbsp;·&nbsp; Updated 18 Dec 2026, 12:47 UTC</p>
 
   <div class="cards">
     <div class="card">
-      <div class="label">Total Portfolio Worth</div>
-      <div class="value">$91,550</div>
-      <div class="hint">Estimated development / market value of all products</div>
+      <div class="label">Total Estimated Net Worth</div>
+      <div class="value">$112,000</div>
+      <div class="hint">Combined value across apps, games, published books &amp; @sgss-1 YouTube</div>
     </div>
     <div class="card">
       <div class="label">Current Monthly Spend</div>
       <div class="value green">$0</div>
-      <div class="hint">Everything currently runs on free tiers</div>
+      <div class="hint">All infrastructure currently operates on free tiers</div>
     </div>
     <div class="card">
       <div class="label">Lifetime Revenue (Paystack)</div>
       <div class="value blue">$0</div>
-      <div class="hint">Donations via support page</div>
+      <div class="hint">Voluntary support via donate-to-sgss.pages.dev + KDP sales</div>
     </div>
     <div class="card">
-      <div class="label">Products Tracked</div>
+      <div class="label">Assets &amp; Products Tracked</div>
       <div class="value" style="color:var(--purple)">53</div>
-      <div class="hint">Games · Books · Websites & Apps</div>
+      <div class="hint">18 Games · 21 Apps/Sites · 13 Published Books · 1 YouTube Channel</div>
+    </div>
+  </div>
+
+  <div class="breakdown">
+    <div class="mini-card">
+      <div class="m-label">🎮 Games Portfolio (44%)</div>
+      <div class="m-val">$49,600</div>
+      <div class="m-sub">18 active Discord &amp; web games</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">🌐 Websites &amp; Apps (37%)</div>
+      <div class="m-val">$41,600</div>
+      <div class="m-sub">21 deployed web, Worker &amp; Android apps</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">📚 Published Books (15%)</div>
+      <div class="m-val">$17,300</div>
+      <div class="m-sub">2 Amazon · 12 YouBooks · 4 YouTube free</div>
+    </div>
+    <div class="mini-card">
+      <div class="m-label">📺 YouTube Channel (3%)</div>
+      <div class="m-val">$3,500</div>
+      <div class="m-sub">@sgss-1 · 157 videos · 4,804 views · 14 subs</div>
     </div>
   </div>
 
   <section>
-    <h2>🎮 Games <span class="muted" style="font-weight:400;font-size:14px">(16) · $42,900</span></h2>
+    <h2>📺 YouTube Channel &amp; Media Assets <span class="muted" style="font-weight:400;font-size:14px">(1) · $3,500</span></h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Product</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
-        <tbody>
-      <tr>
-        <td class="name">🎮 Trivia Rumble Elite</td>
-        <td>Discord Activity + Web</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$4,500</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 Bible Game / Bible Trivia</td>
-        <td>Multiplayer (Discord/Telegram/Web)</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$3,800</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 Quran Trivia</td>
-        <td>Discord Activity</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$3,200</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 Islamic Trivia</td>
-        <td>Discord Activity</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$2,800</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 English Trivia</td>
-        <td>Discord Activity + Web</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$2,800</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 SnakeWorld</td>
-        <td>Multiplayer browser + Discord</td>
-        <td><span class="badge">Live</span></td>
+        <thead><tr><th>Asset</th><th>Details</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>      <tr>
+        <td class="name">📺 <a href="https://www.youtube.com/@sgss-1" target="_blank" rel="noopener">Walusimbi Leon YouTube Channel (@sgss-1)</a></td>
+        <td>YouTube Channel · 157 videos · 4,804 views · 14 subscribers · 4 audiobook series</td>
+        <td><span class="badge badge-red">Active Channel</span></td>
         <td class="worth">$3,500</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 Brick Breaker</td>
-        <td>Canvas arcade + Discord</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$2,500</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 Water Fill</td>
-        <td>Physics puzzle</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$2,200</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 Dice Arena</td>
-        <td>Push-your-luck multiplayer</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$2,000</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 Bluff Dice (Liar's Dice)</td>
-        <td>Discord Activity</td>
-        <td><span class="badge">Live</span></td>
+      </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>📚 Published Books (Amazon · YouBooks · Free YouTube Audiobooks) <span class="muted" style="font-weight:400;font-size:14px">(13) · $17,300</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Title</th><th>Edition &amp; Availability</th><th>Distribution</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>      <tr>
+        <td class="name">📖 <a href="https://www.amazon.com/dp/B0HRS67BV8" target="_blank" rel="noopener">The Architect’s Labyrinth</a></td>
+        <td>Interactive Thriller · Amazon Kindle</td>
+        <td><span class="badge badge-gold">Amazon Kindle</span></td>
         <td class="worth">$1,800</td>
       </tr>
       <tr>
-        <td class="name">🎮 Pop Party / Pop the Balloon</td>
-        <td>Social Discord game</td>
-        <td><span class="badge">Live</span></td>
+        <td class="name">📖 <a href="https://www.amazon.com/dp/B0HV516HSG" target="_blank" rel="noopener">The Life of Jeffrey Preston Bezos</a></td>
+        <td>Motivational Biography · 24 chapters · Amazon + YouBooks</td>
+        <td><span class="badge badge-gold">Amazon + YouBooks</span></td>
         <td class="worth">$1,600</td>
       </tr>
       <tr>
-        <td class="name">🎮 Casino Night / YouBet slots</td>
-        <td>Discord Activity + Web</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$3,000</td>
+        <td class="name">📖 <a href="https://www.youtube.com/watch?v=OOnmKbLKCho" target="_blank" rel="noopener">The Hands On</a></td>
+        <td>Techno-Thriller · 20 chapters · YouBooks + 4-part YouTube Audiobook</td>
+        <td><span class="badge badge-red">YouBooks + YouTube Free</span></td>
+        <td class="worth">$1,500</td>
       </tr>
       <tr>
-        <td class="name">🎮 Voice Vibes</td>
-        <td>Global Pictionary-style</td>
-        <td><span class="badge">Live</span></td>
+        <td class="name">📖 <a href="https://www.youtube.com/watch?v=aIWeCxtZ4Tg" target="_blank" rel="noopener">The Joke of Gods</a></td>
+        <td>Sci-Fi Comedy &amp; Satire · 15 chapters · YouBooks + 4-part YouTube Audiobook</td>
+        <td><span class="badge badge-red">YouBooks + YouTube Free</span></td>
+        <td class="worth">$1,500</td>
+      </tr>
+      <tr>
+        <td class="name">📖 <a href="https://www.youtube.com/watch?v=60XDRM-0ZrQ" target="_blank" rel="noopener">The Distance Between Summers</a></td>
+        <td>Literary &amp; Contemporary Fiction · 27 chapters · YouBooks + 4-part YouTube Audiobook</td>
+        <td><span class="badge badge-red">YouBooks + YouTube Free</span></td>
+        <td class="worth">$1,500</td>
+      </tr>
+      <tr>
+        <td class="name">📖 <a href="https://youtu.be/7vcxi5QaSbI" target="_blank" rel="noopener">The Last of You</a></td>
+        <td>Contemporary Drama · 17 chapters · YouBooks + 2-part YouTube Audiobook</td>
+        <td><span class="badge badge-red">YouBooks + YouTube Free</span></td>
+        <td class="worth">$1,300</td>
+      </tr>
+      <tr>
+        <td class="name">📖 <a href="https://youbooks.walusimbileon1.workers.dev/" target="_blank" rel="noopener">Oceans Between Us</a></td>
+        <td>Literary Romance · 28 chapters · YouBooks Edition</td>
+        <td><span class="badge badge-blue">YouBooks Live</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">📖 <a href="https://youbooks.walusimbileon1.workers.dev/" target="_blank" rel="noopener">The Life of Bill Gates</a></td>
+        <td>Biography · 22 chapters · YouBooks Edition</td>
+        <td><span class="badge badge-blue">YouBooks Live</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">📖 <a href="https://youbooks.walusimbileon1.workers.dev/" target="_blank" rel="noopener">The Life of Vladimir Vladimirovich Putin</a></td>
+        <td>Motivational Biography · 22 chapters · YouBooks Edition</td>
+        <td><span class="badge badge-blue">YouBooks Live</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">📖 <a href="https://youbooks.walusimbileon1.workers.dev/" target="_blank" rel="noopener">The Life of Kai Cenat</a></td>
+        <td>Biography · 55 chapters · YouBooks Edition</td>
+        <td><span class="badge badge-blue">YouBooks Live</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">📖 <a href="https://youbooks.walusimbileon1.workers.dev/" target="_blank" rel="noopener">The Life of PewDiePie</a></td>
+        <td>Biography · 58 chapters · YouBooks Edition</td>
+        <td><span class="badge badge-blue">YouBooks Live</span></td>
+        <td class="worth">$1,200</td>
+      </tr>
+      <tr>
+        <td class="name">📖 <a href="https://youbooks.walusimbileon1.workers.dev/" target="_blank" rel="noopener">The Life of Adolf Hitler</a></td>
+        <td>Historical Biography · 17 chapters · YouBooks Edition</td>
+        <td><span class="badge badge-blue">YouBooks Live</span></td>
+        <td class="worth">$1,100</td>
+      </tr>
+      <tr>
+        <td class="name">📖 <a href="https://youbooks.walusimbileon1.workers.dev/" target="_blank" rel="noopener">My Little Attachment</a></td>
+        <td>Contemporary Romance · Season 1 (13 chapters) · YouBooks Edition</td>
+        <td><span class="badge badge-blue">YouBooks Live</span></td>
+        <td class="worth">$1,000</td>
+      </tr></tbody>
+      </table>
+    </div>
+    <p class="note">Only books available on <strong>Amazon</strong> (2), inside the <strong>YouBooks</strong> app (12), or published free as narrated <strong>YouTube audiobooks</strong> (4) are counted. Unpublished GitHub-only drafts are excluded.</p>
+  </section>
+
+  <section>
+    <h2>🎮 Games <span class="muted" style="font-weight:400;font-size:14px">(18) · $49,600</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <tbody>      <tr>
+        <td class="name">🎮 <a href="https://trivia-rumble-elite.walusimbileon1.workers.dev/" target="_blank" rel="noopener">Trivia Rumble Elite</a></td>
+        <td>Multiplayer trivia Discord Activity (72k+ req/mo)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$4,800</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://stickman-rumble.walusimbileon1.workers.dev" target="_blank" rel="noopener">Stickman Rumble</a></td>
+        <td>Multiplayer physics arena shooter (142k+ req/mo)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$4,200</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://voice-vibes.walusimbileon2.workers.dev" target="_blank" rel="noopener">Voice Vibes</a></td>
+        <td>Global Pictionary-style voice game</td>
+        <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$4,000</td>
       </tr>
       <tr>
-        <td class="name">🎮 YouTrivia</td>
-        <td>Trivia platform</td>
-        <td><span class="badge">Live</span></td>
+        <td class="name">🎮 <a href="https://bible-trivia.walusimbileon1.workers.dev" target="_blank" rel="noopener">Bible Game / Bible Trivia</a></td>
+        <td>Discord + Telegram + Web scripture trivia (60k+ req/mo)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$3,800</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://snakeworld1.walusimbileon2.workers.dev" target="_blank" rel="noopener">SnakeWorld</a></td>
+        <td>Multiplayer snake arcade</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$3,500</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://quran-trivia.walusimbileon1.workers.dev" target="_blank" rel="noopener">Quran Trivia</a></td>
+        <td>Quranic trivia + recitation Discord Activity</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$3,200</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://casino.walusimbileon2.workers.dev" target="_blank" rel="noopener">Casino Night / YouBet Slots</a></td>
+        <td>Discord Activity + Web casino</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$3,000</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://islamic-trivia.walusimbileon1.workers.dev" target="_blank" rel="noopener">Islamic Trivia</a></td>
+        <td>Islamic knowledge Discord Activity (90k+ req/mo)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,800</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://english-trivia.walusimbileon1.workers.dev" target="_blank" rel="noopener">English Trivia</a></td>
+        <td>Vocabulary &amp; idiom Discord Activity (74k+ req/mo)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,800</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://brick-breaker.walusimbileon1.workers.dev" target="_blank" rel="noopener">Brick Breaker</a></td>
+        <td>Retro arcade canvas + Discord game</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,500</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://youplay-one.vercel.app" target="_blank" rel="noopener">YouPlay</a></td>
+        <td>Multiplayer social gaming platform</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,500</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://memory-cascade.walusimbileon1.workers.dev" target="_blank" rel="noopener">Memory Cascade</a></td>
+        <td>Sequence memory puzzle Discord Activity (8.6k+ req/mo)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,200</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://water-fill.walusimbileon3.workers.dev" target="_blank" rel="noopener">Water Fill</a></td>
+        <td>Color-sort logic puzzle</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,200</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://dice-arena.walusimbileon1.workers.dev" target="_blank" rel="noopener">Dice Arena</a></td>
+        <td>Push-your-luck multiplayer dice game (12k+ req/mo)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,000</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://bluff-dice.walusimbileon1.workers.dev" target="_blank" rel="noopener">Bluff Dice (Liar’s Dice)</a></td>
+        <td>Deception &amp; bluffing Discord Activity</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,800</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://pop-party.walusimbileon2.workers.dev" target="_blank" rel="noopener">Pop Party / Pop the Balloon</a></td>
+        <td>Social Discord party game</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,600</td>
+      </tr>
+      <tr>
+        <td class="name">🎮 <a href="https://youtrivia.vercel.app" target="_blank" rel="noopener">YouTrivia</a></td>
+        <td>Web trivia platform</td>
+        <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$1,500</td>
       </tr>
       <tr>
         <td class="name">🎮 Truth or Dare</td>
         <td>Discord party game</td>
-        <td><span class="badge">Live</span></td>
+        <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$1,200</td>
-      </tr>
-      <tr>
-        <td class="name">🎮 YouPlay</td>
-        <td>Multiplayer platform</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$2,500</td>
       </tr></tbody>
       </table>
     </div>
   </section>
 
   <section>
-    <h2>📚 Books <span class="muted" style="font-weight:400;font-size:14px">(27) · $27,850</span></h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Title</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
-        <tbody>
-      <tr>
-        <td class="name">📖 Whispers of Destiny</td>
-        <td>Love novel</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$800</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Letters I Never Sent</td>
-        <td>Love novel</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$800</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Under the Acacia Tree</td>
-        <td>Love novel</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$800</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Beyond the Horizon</td>
-        <td>Love novel</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$800</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Dialogues with My Love</td>
-        <td>Love novel (true story)</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$900</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Burning Hours (The Taste of You)</td>
-        <td>International romance</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$850</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Last Telegraph</td>
-        <td>Historical fiction</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,200</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Neon Confessions</td>
-        <td>Cyberpunk noir</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,100</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Quiet Surgeon</td>
-        <td>Medical memoir</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,000</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Songs of the Savanna</td>
-        <td>Coming-of-age</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$950</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Cartographer of Doubt</td>
-        <td>Literary short stories</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$900</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Iron and Ink</td>
-        <td>Historical adventure</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,000</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Garden of Small Gods</td>
-        <td>Magical realism</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$950</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Midnight at the Crossroads</td>
-        <td>Romantic comedy</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$850</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Weight of Rain</td>
-        <td>Poetry</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$700</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Engineer's Apprentice</td>
-        <td>Science fiction</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,100</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Architecture of Thought</td>
-        <td>Philosophy</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$900</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Architecture of Stillness</td>
-        <td>Philosophy</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$850</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Atlas of Human Feeling</td>
-        <td>Reference / philosophy</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,000</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Two Bodies</td>
-        <td>Book</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$900</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Elon Musk biography</td>
-        <td>Biography</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,200</td>
-      </tr>
-      <tr>
-        <td class="name">📖 MrBeast biography</td>
-        <td>Biography</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,100</td>
-      </tr>
-      <tr>
-        <td class="name">📖 IShowSpeed biography</td>
-        <td>Biography</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,000</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Donald Trump biography</td>
-        <td>Biography</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,200</td>
-      </tr>
-      <tr>
-        <td class="name">📖 Yoweri Museveni biography</td>
-        <td>Biography</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$1,000</td>
-      </tr>
-      <tr>
-        <td class="name">📖 The Life of Leon Walusimbi</td>
-        <td>Autobiography (ongoing)</td>
-        <td><span class="badge">Live / Ongoing</span></td>
-        <td class="worth">$1,500</td>
-      </tr>
-      <tr>
-        <td class="name">📖 SGSS Teachings series + Bible companions</td>
-        <td>Spiritual / companion books</td>
-        <td><span class="badge">Published</span></td>
-        <td class="worth">$2,500</td>
-      </tr></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <h2>🌐 Websites & Apps <span class="muted" style="font-weight:400;font-size:14px">(10) · $20,800</span></h2>
+    <h2>🌐 Websites &amp; Apps <span class="muted" style="font-weight:400;font-size:14px">(21) · $41,600</span></h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Product</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
-        <tbody>
-      <tr>
-        <td class="name">🌐 YouBooks</td>
-        <td>Book discovery platform</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$3,500</td>
+        <tbody>      <tr>
+        <td class="name">🌐 <a href="https://youbooks.walusimbileon1.workers.dev/" target="_blank" rel="noopener">YouBooks Platform</a></td>
+        <td>Cloudflare Worker + RTDB editorial web book reader (12 live books)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$4,500</td>
       </tr>
       <tr>
-        <td class="name">🌐 YouAudiobooks / streaming</td>
-        <td>Audiobook streaming</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$2,800</td>
-      </tr>
-      <tr>
-        <td class="name">🌐 YouStream</td>
-        <td>Video streaming from GitHub</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$2,200</td>
-      </tr>
-      <tr>
-        <td class="name">🌐 YouBet</td>
-        <td>Betting / casino platform</td>
-        <td><span class="badge">Live</span></td>
+        <td class="name">🌐 <a href="https://youbet-pearl.vercel.app" target="_blank" rel="noopener">YouBet</a></td>
+        <td>Betting &amp; virtual casino web platform</td>
+        <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$3,000</td>
       </tr>
       <tr>
-        <td class="name">🌐 Statistics Dashboard</td>
-        <td>Cloudflare analytics dashboard</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$1,800</td>
+        <td class="name">🌐 GitAlia &amp; GitAlia Vault</td>
+        <td>Multi-cloud workspace &amp; AES-256-GCM credential vault</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,800</td>
       </tr>
       <tr>
-        <td class="name">🌐 Cross-Post Bot + Schedule Bot</td>
-        <td>Multi-platform automation</td>
-        <td><span class="badge">Live</span></td>
+        <td class="name">🌐 <a href="https://bible-songs.walusimbileon1.workers.dev/" target="_blank" rel="noopener">Bible Songs 24/7 Radio</a></td>
+        <td>24/7 worship audio streaming Worker &amp; Discord Activity</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,600</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 <a href="https://audiobooks.walusimbileon1.workers.dev" target="_blank" rel="noopener">SGSS Audiobooks Showcase</a></td>
+        <td>Cloudflare Worker audiobook player &amp; catalog</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,500</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 <a href="https://sgss-statistics.pages.dev" target="_blank" rel="noopener">SGSS Statistics Dashboard</a></td>
+        <td>Multi-account Cloudflare analytics dashboard (480k+ req/mo)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,400</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 <a href="https://youstream-proxy.walusimbileon1.workers.dev" target="_blank" rel="noopener">YouStream Proxy</a></td>
+        <td>Byte-range HTTP media streaming Worker</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,200</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 <a href="https://opencode-proxy.walusimbileon1.workers.dev" target="_blank" rel="noopener">Edge Infrastructure Workers Suite</a></td>
+        <td>OpenCode AI proxy, OdeSpace CDN, OC Chat, OC WhatsApp &amp; Sentinels</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$2,200</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 Cross-Post + Schedule Bots</td>
+        <td>Mastodon, Bluesky &amp; Telegram automation</td>
+        <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$2,000</td>
       </tr>
       <tr>
-        <td class="name">🌐 BVM (Bible Verse Memorization)</td>
-        <td>Educational app</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$1,500</td>
-      </tr>
-      <tr>
-        <td class="name">🌐 Portfolio + Support pages</td>
-        <td>Personal + donation sites</td>
-        <td><span class="badge">Live</span></td>
-        <td class="worth">$1,200</td>
-      </tr>
-      <tr>
-        <td class="name">🌐 YouSongs / Music player</td>
-        <td>Music discovery</td>
-        <td><span class="badge">Live</span></td>
+        <td class="name">🌐 <a href="https://financial-dashboard.walusimbileon1.workers.dev" target="_blank" rel="noopener">SGSS Financial Dashboard</a></td>
+        <td>Net worth, asset valuation &amp; Paystack revenue dashboard (main + dev)</td>
+        <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$1,800</td>
       </tr>
       <tr>
-        <td class="name">🌐 Files converter + other utilities</td>
-        <td>Utility tools</td>
-        <td><span class="badge">Live</span></td>
+        <td class="name">🌐 BookAlia</td>
+        <td>Book publishing &amp; manuscript workflow app</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,800</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 YouSongs / Songs Player (Web &amp; Android)</td>
+        <td>Ad-free music player &amp; discovery suite</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,800</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 <a href="https://donate-to-sgss.pages.dev" target="_blank" rel="noopener">Donate to SGSS</a></td>
+        <td>Paystack 3DS 2.0 donation &amp; patron checkout portal</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,600</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 <a href="https://tiktok-reels.walusimbileon1.workers.dev" target="_blank" rel="noopener">TikTok &amp; Reels Generator</a></td>
+        <td>Automated short-form video &amp; reel generator Worker</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,600</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 BVM &amp; SGSS Bible / YouSchooling</td>
+        <td>Bible verse memorization, easy-English KJV &amp; educational tools</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,500</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 <a href="https://walusimbi-leon-portifolio.pages.dev" target="_blank" rel="noopener">Executive Portfolio</a></td>
+        <td>Official Walusimbi Leon &amp; SGSS Org executive portfolio</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,400</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 <a href="https://sgss-user-count.walusimbileon2.workers.dev" target="_blank" rel="noopener">SGSS User Count Analytics</a></td>
+        <td>Daily &amp; overall player telemetry for Trivia Rumble Elite</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,400</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 YouDate (Android)</td>
+        <td>International cultural dating Android app</td>
+        <td><span class="badge">Active</span></td>
+        <td class="worth">$1,000</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 YouText &amp; Connections &amp; Call (Android)</td>
+        <td>Private SMS/MMS, Contacts &amp; Custom Dialer Android suite</td>
+        <td><span class="badge">Active</span></td>
+        <td class="worth">$1,600</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 SGSS File Manager (Android)</td>
+        <td>Lightweight secure offline Android file manager</td>
+        <td><span class="badge">Active</span></td>
+        <td class="worth">$900</td>
+      </tr>
+      <tr>
+        <td class="name">🌐 Files Converter &amp; Utilities</td>
+        <td>File conversion &amp; utility web tools</td>
+        <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$1,000</td>
       </tr></tbody>
       </table>
@@ -473,8 +519,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       <div class="table-wrap">
         <table>
           <thead><tr><th>Service</th><th class="worth">Cost</th><th>Note</th></tr></thead>
-          <tbody>
-      <tr>
+          <tbody>      <tr>
         <td>GitHub Actions</td>
         <td class="worth">$0</td>
         <td class="muted">Free for public repos</td>
@@ -487,7 +532,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       <tr>
         <td>Cloudflare Workers + Pages</td>
         <td class="worth">$0</td>
-        <td class="muted">Free plan currently sufficient</td>
+        <td class="muted">Free plan across 3 accounts</td>
       </tr>
       <tr>
         <td>Vercel</td>
@@ -497,12 +542,17 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       <tr>
         <td>Firebase (RTDB / Auth / Hosting)</td>
         <td class="worth">$0</td>
-        <td class="muted">Spark (free) plan</td>
+        <td class="muted">Spark (free) plan (YouBooks &amp; games)</td>
       </tr>
       <tr>
         <td>Discord Activities / Bots</td>
         <td class="worth">$0</td>
         <td class="muted">Free</td>
+      </tr>
+      <tr>
+        <td>YouTube Channel (@sgss-1)</td>
+        <td class="worth">$0</td>
+        <td class="muted">Free content hosting &amp; distribution</td>
       </tr>
       <tr>
         <td>Domains / other paid services</td>
@@ -511,7 +561,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       </tr></tbody>
         </table>
       </div>
-      <p class="note">All tools we use today (GitHub Actions, free OpenCode models, Cloudflare free plan, Vercel, Firebase Spark, Discord, etc.) cost <strong>$0</strong>.</p>
+      <p class="note">Infrastructure across GitHub Actions, Cloudflare Workers + Pages, Firebase Spark, Vercel, and Discord currently costs <strong>$0/mo</strong>.</p>
     </section>
 
     <section>
@@ -519,8 +569,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       <div class="table-wrap">
         <table>
           <thead><tr><th>Item</th><th>Est. Monthly</th><th>Trigger</th><th>Priority</th></tr></thead>
-          <tbody>
-      <tr>
+          <tbody>      <tr>
         <td>Paid OpenCode / higher-tier AI models</td>
         <td>$20/mo</td>
         <td>When free limits become a bottleneck for daily writing + generation</td>
@@ -556,28 +605,39 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
   </div>
 
   <section>
-    <h2>💳 Revenue — Paystack</h2>
+    <h2>💳 Revenue — Paystack &amp; Publishing</h2>
     <div class="cards" style="margin-bottom:12px">
       <div class="card">
-        <div class="label">Lifetime donations</div>
+        <div class="label">Lifetime Paystack donations</div>
         <div class="value blue">$0</div>
       </div>
       <div class="card">
-        <div class="label">Support page</div>
+        <div class="label">Support &amp; Donate Page</div>
         <div class="value" style="font-size:16px;margin-top:10px">
-          <a href="https://walusimbi-leon1.github.io/voice-support/" target="_blank" rel="noopener">Open support / donate →</a>
+          <a href="https://donate-to-sgss.pages.dev" target="_blank" rel="noopener">donate-to-sgss.pages.dev →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="label">Amazon Author Storefront</div>
+        <div class="value" style="font-size:16px;margin-top:10px">
+          <a href="https://www.amazon.com/author/walusimbileon" target="_blank" rel="noopener">amazon.com/author/walusimbileon →</a>
         </div>
       </div>
     </div>
-    <p class="note">Only revenue stream. Values are manually or API-updated. Set PAYSTACK_SECRET_KEY secret for automatic pulls. Currently showing placeholder until live data is connected.<br>
-    This is currently the <strong>only</strong> revenue stream from all SGSS products. To show live totals, add the <code>PAYSTACK_SECRET_KEY</code> repository secret and the weekly Action can pull real transaction data.</p>
+    <p class="note">Paystack donations (donate-to-sgss.pages.dev) and Amazon Kindle book sales. Set PAYSTACK_SECRET_KEY secret for automatic Paystack pulls.</p>
   </section>
 
   <footer>
-    SGSS · Walusimbi Leon · Generated 9 Sept 2026, 11:03 UTC ·
-    <a href="https://github.com/Walusimbi-Leon1/financial_dashboard">Source</a> ·
+    SGSS · Walusimbi Leon · Generated 18 Dec 2026, 12:47 UTC ·
+    <a href="https://github.com/Walusimbi-Leon/financial_dashboard" target="_blank" rel="noopener">Source</a> ·
     Data driven by <code>data/portfolio.json</code>
   </footer>
 </div>
+<script>
+if (location.hostname.includes("-dev.")) {
+  var b = document.getElementById("env-badge");
+  if (b) b.style.display = "inline-block";
+}
+</script>
 </body>
 </html>

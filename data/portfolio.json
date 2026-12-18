@@ -1,12 +1,19 @@
 {
-  "lastUpdated": "2026-09-09T11:03:15.861Z",
+  "lastUpdated": "2026-12-18T12:47:42.821Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 91550,
+    "totalPortfolioWorth": 112000,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
     "productCount": 53,
-    "note": "All values are estimates of development effort / potential market value. Most products are free to users. Revenue comes only from voluntary Paystack donations."
+    "bookBreakdown": {
+      "totalPublished": 13,
+      "amazonCount": 2,
+      "youbooksCount": 12,
+      "youtubeFreeCount": 4,
+      "unpublishedExcluded": true
+    },
+    "note": "Estimated development cost and asset valuation across SGSS games, apps, Amazon & YouBooks books, free YouTube audiobooks, and the @sgss-1 YouTube channel. Unpublished GitHub-only book drafts are excluded."
   },
   "spending": {
     "currentMonthly": 0,
@@ -24,7 +31,7 @@
       {
         "name": "Cloudflare Workers + Pages",
         "cost": 0,
-        "note": "Free plan currently sufficient"
+        "note": "Free plan across 3 accounts"
       },
       {
         "name": "Vercel",
@@ -34,12 +41,17 @@
       {
         "name": "Firebase (RTDB / Auth / Hosting)",
         "cost": 0,
-        "note": "Spark (free) plan"
+        "note": "Spark (free) plan (YouBooks & games)"
       },
       {
         "name": "Discord Activities / Bots",
         "cost": 0,
         "note": "Free"
+      },
+      {
+        "name": "YouTube Channel (@sgss-1)",
+        "cost": 0,
+        "note": "Free content hosting & distribution"
       },
       {
         "name": "Domains / other paid services",
@@ -82,111 +94,265 @@
     }
   ],
   "revenue": {
-    "source": "Paystack",
-    "supportPage": "https://walusimbi-leon1.github.io/voice-support/",
+    "source": "Paystack & Amazon KDP",
+    "supportPage": "https://donate-to-sgss.pages.dev",
     "lifetimeTotal": 0,
     "currency": "USD",
-    "note": "Only revenue stream. Values are manually or API-updated. Set PAYSTACK_SECRET_KEY secret for automatic pulls. Currently showing placeholder until live data is connected.",
+    "note": "Paystack donations (donate-to-sgss.pages.dev) and Amazon Kindle book sales. Set PAYSTACK_SECRET_KEY secret for automatic Paystack pulls.",
     "recent": []
   },
   "products": {
+    "mediaChannels": [
+      {
+        "name": "Walusimbi Leon YouTube Channel (@sgss-1)",
+        "repo": "@sgss-1",
+        "url": "https://www.youtube.com/@sgss-1",
+        "estimatedWorth": 3500,
+        "type": "YouTube Channel · 157 videos · 4,804 views · 14 subscribers · 4 audiobook series",
+        "status": "Active Channel"
+      }
+    ],
+    "books": [
+      {
+        "name": "The Architect’s Labyrinth",
+        "repo": "Amazon Kindle (B0HRS67BV8)",
+        "url": "https://www.amazon.com/dp/B0HRS67BV8",
+        "estimatedWorth": 1800,
+        "type": "Interactive Thriller · Amazon Kindle",
+        "status": "Amazon Kindle"
+      },
+      {
+        "name": "The Life of Jeffrey Preston Bezos",
+        "repo": "The-Life-of-Jeffrey-Preston-Bezos",
+        "url": "https://www.amazon.com/dp/B0HV516HSG",
+        "estimatedWorth": 1600,
+        "type": "Motivational Biography · 24 chapters · Amazon + YouBooks",
+        "status": "Amazon + YouBooks"
+      },
+      {
+        "name": "The Hands On",
+        "repo": "The-Hands-On",
+        "url": "https://www.youtube.com/watch?v=OOnmKbLKCho",
+        "estimatedWorth": 1500,
+        "type": "Techno-Thriller · 20 chapters · YouBooks + 4-part YouTube Audiobook",
+        "status": "YouBooks + YouTube Free"
+      },
+      {
+        "name": "The Joke of Gods",
+        "repo": "The-Joke-of-Gods",
+        "url": "https://www.youtube.com/watch?v=aIWeCxtZ4Tg",
+        "estimatedWorth": 1500,
+        "type": "Sci-Fi Comedy & Satire · 15 chapters · YouBooks + 4-part YouTube Audiobook",
+        "status": "YouBooks + YouTube Free"
+      },
+      {
+        "name": "The Distance Between Summers",
+        "repo": "The-Distance-Between-Summers",
+        "url": "https://www.youtube.com/watch?v=60XDRM-0ZrQ",
+        "estimatedWorth": 1500,
+        "type": "Literary & Contemporary Fiction · 27 chapters · YouBooks + 4-part YouTube Audiobook",
+        "status": "YouBooks + YouTube Free"
+      },
+      {
+        "name": "The Last of You",
+        "repo": "THE-LAST-OF-YOU",
+        "url": "https://youtu.be/7vcxi5QaSbI",
+        "estimatedWorth": 1300,
+        "type": "Contemporary Drama · 17 chapters · YouBooks + 2-part YouTube Audiobook",
+        "status": "YouBooks + YouTube Free"
+      },
+      {
+        "name": "Oceans Between Us",
+        "repo": "Oceans-Between-Us",
+        "url": "https://youbooks.walusimbileon1.workers.dev/",
+        "estimatedWorth": 1200,
+        "type": "Literary Romance · 28 chapters · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "The Life of Bill Gates",
+        "repo": "The-Life-of-Bill-Gates",
+        "url": "https://youbooks.walusimbileon1.workers.dev/",
+        "estimatedWorth": 1200,
+        "type": "Biography · 22 chapters · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "The Life of Vladimir Vladimirovich Putin",
+        "repo": "The-Life-of-Vladimir-Vladimirovich-Putin",
+        "url": "https://youbooks.walusimbileon1.workers.dev/",
+        "estimatedWorth": 1200,
+        "type": "Motivational Biography · 22 chapters · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "The Life of Kai Cenat",
+        "repo": "The-Life-of-Kai-Cenat",
+        "url": "https://youbooks.walusimbileon1.workers.dev/",
+        "estimatedWorth": 1200,
+        "type": "Biography · 55 chapters · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "The Life of PewDiePie",
+        "repo": "The-Life-of-PewDiePie",
+        "url": "https://youbooks.walusimbileon1.workers.dev/",
+        "estimatedWorth": 1200,
+        "type": "Biography · 58 chapters · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "The Life of Adolf Hitler",
+        "repo": "THE-LIFE-OF-ADOLF-HITLER",
+        "url": "https://youbooks.walusimbileon1.workers.dev/",
+        "estimatedWorth": 1100,
+        "type": "Historical Biography · 17 chapters · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "My Little Attachment",
+        "repo": "My-Little-Attachment",
+        "url": "https://youbooks.walusimbileon1.workers.dev/",
+        "estimatedWorth": 1000,
+        "type": "Contemporary Romance · Season 1 (13 chapters) · YouBooks Edition",
+        "status": "YouBooks Live"
+      }
+    ],
     "games": [
       {
         "name": "Trivia Rumble Elite",
-        "repo": "trivia-rumble-4",
-        "estimatedWorth": 4500,
-        "type": "Discord Activity + Web",
+        "repo": "Trivia-Rumble-Elite",
+        "url": "https://trivia-rumble-elite.walusimbileon1.workers.dev/",
+        "estimatedWorth": 4800,
+        "type": "Multiplayer trivia Discord Activity (72k+ req/mo)",
         "status": "Live"
       },
       {
-        "name": "Bible Game / Bible Trivia",
-        "repo": "bible-game",
-        "estimatedWorth": 3800,
-        "type": "Multiplayer (Discord/Telegram/Web)",
-        "status": "Live"
-      },
-      {
-        "name": "Quran Trivia",
-        "repo": "quran-trivia",
-        "estimatedWorth": 3200,
-        "type": "Discord Activity",
-        "status": "Live"
-      },
-      {
-        "name": "Islamic Trivia",
-        "repo": "islamic-trivia",
-        "estimatedWorth": 2800,
-        "type": "Discord Activity",
-        "status": "Live"
-      },
-      {
-        "name": "English Trivia",
-        "repo": "english-trivia",
-        "estimatedWorth": 2800,
-        "type": "Discord Activity + Web",
-        "status": "Live"
-      },
-      {
-        "name": "SnakeWorld",
-        "repo": "snakeworld1",
-        "estimatedWorth": 3500,
-        "type": "Multiplayer browser + Discord",
-        "status": "Live"
-      },
-      {
-        "name": "Brick Breaker",
-        "repo": "brick-breaker",
-        "estimatedWorth": 2500,
-        "type": "Canvas arcade + Discord",
-        "status": "Live"
-      },
-      {
-        "name": "Water Fill",
-        "repo": "water-fill",
-        "estimatedWorth": 2200,
-        "type": "Physics puzzle",
-        "status": "Live"
-      },
-      {
-        "name": "Dice Arena",
-        "repo": "dice-arena",
-        "estimatedWorth": 2000,
-        "type": "Push-your-luck multiplayer",
-        "status": "Live"
-      },
-      {
-        "name": "Bluff Dice (Liar's Dice)",
-        "repo": "bluff-dice",
-        "estimatedWorth": 1800,
-        "type": "Discord Activity",
-        "status": "Live"
-      },
-      {
-        "name": "Pop Party / Pop the Balloon",
-        "repo": "pop-party",
-        "estimatedWorth": 1600,
-        "type": "Social Discord game",
-        "status": "Live"
-      },
-      {
-        "name": "Casino Night / YouBet slots",
-        "repo": "casino",
-        "estimatedWorth": 3000,
-        "type": "Discord Activity + Web",
+        "name": "Stickman Rumble",
+        "repo": "stickman-rumble",
+        "url": "https://stickman-rumble.walusimbileon1.workers.dev",
+        "estimatedWorth": 4200,
+        "type": "Multiplayer physics arena shooter (142k+ req/mo)",
         "status": "Live"
       },
       {
         "name": "Voice Vibes",
         "repo": "voice-vibes",
+        "url": "https://voice-vibes.walusimbileon2.workers.dev",
         "estimatedWorth": 4000,
-        "type": "Global Pictionary-style",
+        "type": "Global Pictionary-style voice game",
+        "status": "Live"
+      },
+      {
+        "name": "Bible Game / Bible Trivia",
+        "repo": "bible-game",
+        "url": "https://bible-trivia.walusimbileon1.workers.dev",
+        "estimatedWorth": 3800,
+        "type": "Discord + Telegram + Web scripture trivia (60k+ req/mo)",
+        "status": "Live"
+      },
+      {
+        "name": "SnakeWorld",
+        "repo": "snakeworld1",
+        "url": "https://snakeworld1.walusimbileon2.workers.dev",
+        "estimatedWorth": 3500,
+        "type": "Multiplayer snake arcade",
+        "status": "Live"
+      },
+      {
+        "name": "Quran Trivia",
+        "repo": "quran-trivia",
+        "url": "https://quran-trivia.walusimbileon1.workers.dev",
+        "estimatedWorth": 3200,
+        "type": "Quranic trivia + recitation Discord Activity",
+        "status": "Live"
+      },
+      {
+        "name": "Casino Night / YouBet Slots",
+        "repo": "casino",
+        "url": "https://casino.walusimbileon2.workers.dev",
+        "estimatedWorth": 3000,
+        "type": "Discord Activity + Web casino",
+        "status": "Live"
+      },
+      {
+        "name": "Islamic Trivia",
+        "repo": "islamic-trivia",
+        "url": "https://islamic-trivia.walusimbileon1.workers.dev",
+        "estimatedWorth": 2800,
+        "type": "Islamic knowledge Discord Activity (90k+ req/mo)",
+        "status": "Live"
+      },
+      {
+        "name": "English Trivia",
+        "repo": "english-trivia",
+        "url": "https://english-trivia.walusimbileon1.workers.dev",
+        "estimatedWorth": 2800,
+        "type": "Vocabulary & idiom Discord Activity (74k+ req/mo)",
+        "status": "Live"
+      },
+      {
+        "name": "Brick Breaker",
+        "repo": "brick-breaker",
+        "url": "https://brick-breaker.walusimbileon1.workers.dev",
+        "estimatedWorth": 2500,
+        "type": "Retro arcade canvas + Discord game",
+        "status": "Live"
+      },
+      {
+        "name": "YouPlay",
+        "repo": "youplay",
+        "url": "https://youplay-one.vercel.app",
+        "estimatedWorth": 2500,
+        "type": "Multiplayer social gaming platform",
+        "status": "Live"
+      },
+      {
+        "name": "Memory Cascade",
+        "repo": "memory-cascade",
+        "url": "https://memory-cascade.walusimbileon1.workers.dev",
+        "estimatedWorth": 2200,
+        "type": "Sequence memory puzzle Discord Activity (8.6k+ req/mo)",
+        "status": "Live"
+      },
+      {
+        "name": "Water Fill",
+        "repo": "water-fill",
+        "url": "https://water-fill.walusimbileon3.workers.dev",
+        "estimatedWorth": 2200,
+        "type": "Color-sort logic puzzle",
+        "status": "Live"
+      },
+      {
+        "name": "Dice Arena",
+        "repo": "dice-arena",
+        "url": "https://dice-arena.walusimbileon1.workers.dev",
+        "estimatedWorth": 2000,
+        "type": "Push-your-luck multiplayer dice game (12k+ req/mo)",
+        "status": "Live"
+      },
+      {
+        "name": "Bluff Dice (Liar’s Dice)",
+        "repo": "bluff-dice",
+        "url": "https://bluff-dice.walusimbileon1.workers.dev",
+        "estimatedWorth": 1800,
+        "type": "Deception & bluffing Discord Activity",
+        "status": "Live"
+      },
+      {
+        "name": "Pop Party / Pop the Balloon",
+        "repo": "pop-party",
+        "url": "https://pop-party.walusimbileon2.workers.dev",
+        "estimatedWorth": 1600,
+        "type": "Social Discord party game",
         "status": "Live"
       },
       {
         "name": "YouTrivia",
         "repo": "youtrivia",
+        "url": "https://youtrivia.vercel.app",
         "estimatedWorth": 1500,
-        "type": "Trivia platform",
+        "type": "Web trivia platform",
         "status": "Live"
       },
       {
@@ -195,275 +361,166 @@
         "estimatedWorth": 1200,
         "type": "Discord party game",
         "status": "Live"
-      },
-      {
-        "name": "YouPlay",
-        "repo": "youplay",
-        "estimatedWorth": 2500,
-        "type": "Multiplayer platform",
-        "status": "Live"
-      }
-    ],
-    "books": [
-      {
-        "name": "Whispers of Destiny",
-        "repo": "whispers-of-destiny",
-        "estimatedWorth": 800,
-        "type": "Love novel",
-        "status": "Published"
-      },
-      {
-        "name": "Letters I Never Sent",
-        "repo": "letters-i-never-sent",
-        "estimatedWorth": 800,
-        "type": "Love novel",
-        "status": "Published"
-      },
-      {
-        "name": "Under the Acacia Tree",
-        "repo": "under-the-acacia-tree",
-        "estimatedWorth": 800,
-        "type": "Love novel",
-        "status": "Published"
-      },
-      {
-        "name": "Beyond the Horizon",
-        "repo": "beyond-the-horizon",
-        "estimatedWorth": 800,
-        "type": "Love novel",
-        "status": "Published"
-      },
-      {
-        "name": "Dialogues with My Love",
-        "repo": "dialogues-with-my-love",
-        "estimatedWorth": 900,
-        "type": "Love novel (true story)",
-        "status": "Published"
-      },
-      {
-        "name": "Burning Hours (The Taste of You)",
-        "repo": "burning-hours",
-        "estimatedWorth": 850,
-        "type": "International romance",
-        "status": "Published"
-      },
-      {
-        "name": "The Last Telegraph",
-        "repo": "the-last-telegraph",
-        "estimatedWorth": 1200,
-        "type": "Historical fiction",
-        "status": "Published"
-      },
-      {
-        "name": "Neon Confessions",
-        "repo": "neon-confessions",
-        "estimatedWorth": 1100,
-        "type": "Cyberpunk noir",
-        "status": "Published"
-      },
-      {
-        "name": "The Quiet Surgeon",
-        "repo": "the-quiet-surgeon",
-        "estimatedWorth": 1000,
-        "type": "Medical memoir",
-        "status": "Published"
-      },
-      {
-        "name": "Songs of the Savanna",
-        "repo": "songs-of-the-savanna",
-        "estimatedWorth": 950,
-        "type": "Coming-of-age",
-        "status": "Published"
-      },
-      {
-        "name": "The Cartographer of Doubt",
-        "repo": "the-cartographer-of-doubt",
-        "estimatedWorth": 900,
-        "type": "Literary short stories",
-        "status": "Published"
-      },
-      {
-        "name": "Iron and Ink",
-        "repo": "iron-and-ink",
-        "estimatedWorth": 1000,
-        "type": "Historical adventure",
-        "status": "Published"
-      },
-      {
-        "name": "The Garden of Small Gods",
-        "repo": "the-garden-of-small-gods",
-        "estimatedWorth": 950,
-        "type": "Magical realism",
-        "status": "Published"
-      },
-      {
-        "name": "Midnight at the Crossroads",
-        "repo": "midnight-at-the-crossroads",
-        "estimatedWorth": 850,
-        "type": "Romantic comedy",
-        "status": "Published"
-      },
-      {
-        "name": "The Weight of Rain",
-        "repo": "the-weight-of-rain",
-        "estimatedWorth": 700,
-        "type": "Poetry",
-        "status": "Published"
-      },
-      {
-        "name": "The Engineer's Apprentice",
-        "repo": "the-engineers-apprentice",
-        "estimatedWorth": 1100,
-        "type": "Science fiction",
-        "status": "Published"
-      },
-      {
-        "name": "The Architecture of Thought",
-        "repo": "the-architecture-of-thought",
-        "estimatedWorth": 900,
-        "type": "Philosophy",
-        "status": "Published"
-      },
-      {
-        "name": "The Architecture of Stillness",
-        "repo": "architecture-of-stillness",
-        "estimatedWorth": 850,
-        "type": "Philosophy",
-        "status": "Published"
-      },
-      {
-        "name": "The Atlas of Human Feeling",
-        "repo": "atlas-of-feeling",
-        "estimatedWorth": 1000,
-        "type": "Reference / philosophy",
-        "status": "Published"
-      },
-      {
-        "name": "Two Bodies",
-        "repo": "two-bodies",
-        "estimatedWorth": 900,
-        "type": "Book",
-        "status": "Published"
-      },
-      {
-        "name": "Elon Musk biography",
-        "repo": "elon-musk",
-        "estimatedWorth": 1200,
-        "type": "Biography",
-        "status": "Published"
-      },
-      {
-        "name": "MrBeast biography",
-        "repo": "mrbeast",
-        "estimatedWorth": 1100,
-        "type": "Biography",
-        "status": "Published"
-      },
-      {
-        "name": "IShowSpeed biography",
-        "repo": "ishowspeed",
-        "estimatedWorth": 1000,
-        "type": "Biography",
-        "status": "Published"
-      },
-      {
-        "name": "Donald Trump biography",
-        "repo": "donald-trump",
-        "estimatedWorth": 1200,
-        "type": "Biography",
-        "status": "Published"
-      },
-      {
-        "name": "Yoweri Museveni biography",
-        "repo": "museveni",
-        "estimatedWorth": 1000,
-        "type": "Biography",
-        "status": "Published"
-      },
-      {
-        "name": "The Life of Leon Walusimbi",
-        "repo": "the-life-of-leon-walusimbi",
-        "estimatedWorth": 1500,
-        "type": "Autobiography (ongoing)",
-        "status": "Live / Ongoing"
-      },
-      {
-        "name": "SGSS Teachings series + Bible companions",
-        "repo": "various",
-        "estimatedWorth": 2500,
-        "type": "Spiritual / companion books",
-        "status": "Published"
       }
     ],
     "websitesApps": [
       {
-        "name": "YouBooks",
-        "repo": "youbooks",
-        "estimatedWorth": 3500,
-        "type": "Book discovery platform",
-        "status": "Live"
-      },
-      {
-        "name": "YouAudiobooks / streaming",
-        "repo": "various",
-        "estimatedWorth": 2800,
-        "type": "Audiobook streaming",
-        "status": "Live"
-      },
-      {
-        "name": "YouStream",
-        "repo": "youstream-proxy",
-        "estimatedWorth": 2200,
-        "type": "Video streaming from GitHub",
+        "name": "YouBooks Platform",
+        "repo": "youbooks-platform",
+        "url": "https://youbooks.walusimbileon1.workers.dev/",
+        "estimatedWorth": 4500,
+        "type": "Cloudflare Worker + RTDB editorial web book reader (12 live books)",
         "status": "Live"
       },
       {
         "name": "YouBet",
         "repo": "youbet",
+        "url": "https://youbet-pearl.vercel.app",
         "estimatedWorth": 3000,
-        "type": "Betting / casino platform",
+        "type": "Betting & virtual casino web platform",
         "status": "Live"
       },
       {
-        "name": "Statistics Dashboard",
-        "repo": "statistics_dashboard",
-        "estimatedWorth": 1800,
-        "type": "Cloudflare analytics dashboard",
+        "name": "GitAlia & GitAlia Vault",
+        "repo": "GitAlia-Vault",
+        "estimatedWorth": 2800,
+        "type": "Multi-cloud workspace & AES-256-GCM credential vault",
         "status": "Live"
       },
       {
-        "name": "Cross-Post Bot + Schedule Bot",
-        "repo": "cross-post-bot",
+        "name": "Bible Songs 24/7 Radio",
+        "repo": "Bible-Songs",
+        "url": "https://bible-songs.walusimbileon1.workers.dev/",
+        "estimatedWorth": 2600,
+        "type": "24/7 worship audio streaming Worker & Discord Activity",
+        "status": "Live"
+      },
+      {
+        "name": "SGSS Audiobooks Showcase",
+        "repo": "audiobooks",
+        "url": "https://audiobooks.walusimbileon1.workers.dev",
+        "estimatedWorth": 2500,
+        "type": "Cloudflare Worker audiobook player & catalog",
+        "status": "Live"
+      },
+      {
+        "name": "SGSS Statistics Dashboard",
+        "repo": "sgss-statistics",
+        "url": "https://sgss-statistics.pages.dev",
+        "estimatedWorth": 2400,
+        "type": "Multi-account Cloudflare analytics dashboard (480k+ req/mo)",
+        "status": "Live"
+      },
+      {
+        "name": "YouStream Proxy",
+        "repo": "youstream-proxy",
+        "url": "https://youstream-proxy.walusimbileon1.workers.dev",
+        "estimatedWorth": 2200,
+        "type": "Byte-range HTTP media streaming Worker",
+        "status": "Live"
+      },
+      {
+        "name": "Edge Infrastructure Workers Suite",
+        "repo": "opencode-proxy / odespace-3 / oc-chat",
+        "url": "https://opencode-proxy.walusimbileon1.workers.dev",
+        "estimatedWorth": 2200,
+        "type": "OpenCode AI proxy, OdeSpace CDN, OC Chat, OC WhatsApp & Sentinels",
+        "status": "Live"
+      },
+      {
+        "name": "Cross-Post + Schedule Bots",
+        "repo": "cross-post-bot / cross-schedule-bot",
         "estimatedWorth": 2000,
-        "type": "Multi-platform automation",
+        "type": "Mastodon, Bluesky & Telegram automation",
         "status": "Live"
       },
       {
-        "name": "BVM (Bible Verse Memorization)",
-        "repo": "various",
-        "estimatedWorth": 1500,
-        "type": "Educational app",
-        "status": "Live"
-      },
-      {
-        "name": "Portfolio + Support pages",
-        "repo": "portfolio / voice-support",
-        "estimatedWorth": 1200,
-        "type": "Personal + donation sites",
-        "status": "Live"
-      },
-      {
-        "name": "YouSongs / Music player",
-        "repo": "YouSongs7 / music-player",
+        "name": "SGSS Financial Dashboard",
+        "repo": "financial_dashboard",
+        "url": "https://financial-dashboard.walusimbileon1.workers.dev",
         "estimatedWorth": 1800,
-        "type": "Music discovery",
+        "type": "Net worth, asset valuation & Paystack revenue dashboard (main + dev)",
         "status": "Live"
       },
       {
-        "name": "Files converter + other utilities",
+        "name": "BookAlia",
+        "repo": "English-Hub1/BookAlia",
+        "estimatedWorth": 1800,
+        "type": "Book publishing & manuscript workflow app",
+        "status": "Live"
+      },
+      {
+        "name": "YouSongs / Songs Player (Web & Android)",
+        "repo": "YouSongs7 / Songs-player",
+        "estimatedWorth": 1800,
+        "type": "Ad-free music player & discovery suite",
+        "status": "Live"
+      },
+      {
+        "name": "Donate to SGSS",
+        "repo": "donate-to-sgss",
+        "url": "https://donate-to-sgss.pages.dev",
+        "estimatedWorth": 1600,
+        "type": "Paystack 3DS 2.0 donation & patron checkout portal",
+        "status": "Live"
+      },
+      {
+        "name": "TikTok & Reels Generator",
+        "repo": "tiktok-reels",
+        "url": "https://tiktok-reels.walusimbileon1.workers.dev",
+        "estimatedWorth": 1600,
+        "type": "Automated short-form video & reel generator Worker",
+        "status": "Live"
+      },
+      {
+        "name": "BVM & SGSS Bible / YouSchooling",
+        "repo": "sgss-bible / youschooling",
+        "estimatedWorth": 1500,
+        "type": "Bible verse memorization, easy-English KJV & educational tools",
+        "status": "Live"
+      },
+      {
+        "name": "Executive Portfolio",
+        "repo": "walusimbi-leon-portifolio",
+        "url": "https://walusimbi-leon-portifolio.pages.dev",
+        "estimatedWorth": 1400,
+        "type": "Official Walusimbi Leon & SGSS Org executive portfolio",
+        "status": "Live"
+      },
+      {
+        "name": "SGSS User Count Analytics",
+        "repo": "sgss-user-count",
+        "url": "https://sgss-user-count.walusimbileon2.workers.dev",
+        "estimatedWorth": 1400,
+        "type": "Daily & overall player telemetry for Trivia Rumble Elite",
+        "status": "Live"
+      },
+      {
+        "name": "YouDate (Android)",
+        "repo": "YouDate",
+        "estimatedWorth": 1000,
+        "type": "International cultural dating Android app",
+        "status": "Active"
+      },
+      {
+        "name": "YouText & Connections & Call (Android)",
+        "repo": "YouText / Connections / call",
+        "estimatedWorth": 1600,
+        "type": "Private SMS/MMS, Contacts & Custom Dialer Android suite",
+        "status": "Active"
+      },
+      {
+        "name": "SGSS File Manager (Android)",
+        "repo": "SGSS-File-Manager",
+        "estimatedWorth": 900,
+        "type": "Lightweight secure offline Android file manager",
+        "status": "Active"
+      },
+      {
+        "name": "Files Converter & Utilities",
         "repo": "files",
         "estimatedWorth": 1000,
-        "type": "Utility tools",
+        "type": "File conversion & utility web tools",
         "status": "Live"
       }
     ]

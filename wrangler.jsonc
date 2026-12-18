@@ -1,0 +1,13 @@
+{
+  "name": "financial-dashboard",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application"
+  },
+  "env": {
+    "dev": {
+      "name": "financial-dashboard-dev"
+    }
+  }
+}
