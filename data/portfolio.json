@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-18T13:51:03.212Z",
+  "lastUpdated": "2026-12-20T08:16:45.652Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 112750,
+    "totalPortfolioWorth": 110300,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 56,
+    "productCount": 53,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -505,52 +505,28 @@
     ],
     "androidApps": [
       {
-        "name": "YouDate",
-        "repo": "YouDate",
-        "url": "https://github.com/Walusimbi-Leon1/YouDate",
-        "estimatedWorth": 1000,
-        "type": "International cultural dating Android app",
-        "status": "Active"
-      },
-      {
-        "name": "YouText",
-        "repo": "English-Hub1/YouText",
-        "url": "https://github.com/English-Hub1/YouText",
-        "estimatedWorth": 900,
-        "type": "Private SMS/MMS messaging Android app",
-        "status": "Active"
-      },
-      {
         "name": "SGSS File Manager",
-        "repo": "English-Hub1/SGSS-File-Manager",
-        "url": "https://github.com/English-Hub1/SGSS-File-Manager",
+        "repo": "Walusimbi-Leon/SGSS-File-Manager",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-File-Manager/releases/latest",
         "estimatedWorth": 900,
-        "type": "Lightweight, secure, offline Android file manager",
-        "status": "Active"
+        "type": "Free, secure, offline Android file manager (Version-2026.12.20 APK)",
+        "status": "Live"
+      },
+      {
+        "name": "SGSS Voice Recorder",
+        "repo": "Walusimbi-Leon/SGSS-Voice-Recorder",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Voice-Recorder/releases/latest",
+        "estimatedWorth": 900,
+        "type": "Free, ad-free, offline Android voice recorder (Version-2026.12.20 APK)",
+        "status": "Live"
       },
       {
         "name": "Songs Player",
-        "repo": "English-Hub1/Songs-player",
-        "url": "https://github.com/English-Hub1/Songs-player",
+        "repo": "Walusimbi-Leon/Songs-player",
+        "url": "https://github.com/Walusimbi-Leon/Songs-player/releases/latest",
         "estimatedWorth": 800,
-        "type": "Lightweight ad-free offline Android music player",
-        "status": "Active"
-      },
-      {
-        "name": "Connections",
-        "repo": "English-Hub1/Connections",
-        "url": "https://github.com/English-Hub1/Connections",
-        "estimatedWorth": 750,
-        "type": "Android contacts management app",
-        "status": "Active"
-      },
-      {
-        "name": "Call Dialer",
-        "repo": "English-Hub1/call",
-        "url": "https://github.com/English-Hub1/call",
-        "estimatedWorth": 700,
-        "type": "Custom Android dialer customized from FossifyOrg/Phone",
-        "status": "Active"
+        "type": "Free, ad-free, offline Android music player (Version-2026.12.20 APK)",
+        "status": "Live"
       }
     ],
     "windowsApps": []
