@@ -36,18 +36,20 @@ data.summary.currentMonthlySpend = data.spending?.total ?? 0;
 data.summary.lifetimeRevenue = data.revenue?.lifetimeTotal ?? 0;
 data.lastUpdated = new Date().toISOString();
 
-const todayIso = data.lastUpdated.slice(0, 10);
-const allProducts = [...games, ...books, ...websites, ...androidApps, ...windowsApps, ...media];
-const repoAddedToday = allProducts.filter((p) => p.addedDate === todayIso);
-const repoAddedWorthToday = sum(repoAddedToday);
-const dailyTarget = Number(data.dailyGoal?.target) || 2500;
-const dailyPresets = data.dailyGoal?.presets || [
-  { category: "Book", label: "Book", defaultWorth: 1250 },
-  { category: "Game", label: "Game", defaultWorth: 2500 },
-  { category: "Website", label: "Website", defaultWorth: 1800 },
-  { category: "Android App", label: "Android App", defaultWorth: 900 },
-  { category: "Windows App", label: "Windows App", defaultWorth: 1500 }
-];
+const monthlyGoal = data.monthlyGoal || { target: 75000, monthLabel: "December 2026", entries: [] };
+const monthlyTarget = Number(monthlyGoal.target) || 75000;
+const monthlyEntries = Array.isArray(monthlyGoal.entries) ? monthlyGoal.entries : [];
+const monthlyAdded = monthlyEntries.reduce((s, e) => s + (Number(e.worth) || 0), 0);
+const monthlyPct = Math.min(100, Math.round((monthlyAdded / monthlyTarget) * 100));
+const monthlyReached = monthlyAdded >= monthlyTarget;
+const monthlyLeft = Math.max(0, monthlyTarget - monthlyAdded);
+const monthLabel = monthlyGoal.monthLabel || monthlyGoal.month || "This Month";
+
+const ytStats = media[0]?.stats || {};
+const ytVideos = Number(ytStats.videos ?? 160).toLocaleString("en-US");
+const ytViews = Number(ytStats.views ?? 4817).toLocaleString("en-US");
+const ytSubs = Number(ytStats.subscribers ?? 14).toLocaleString("en-US");
+const ytSeries = ytStats.audiobookSeries ?? 5;
 
 writeFileSync(dataPath, JSON.stringify(data, null, 2) + "\n");
 
@@ -116,10 +118,6 @@ const spendRows = (data.spending?.items || []).map((i) => `      <tr>
 const bookBreakdown = data.summary?.bookBreakdown || {};
 const pct = (part) => totalWorth > 0 ? Math.round((part / totalWorth) * 100) : 0;
 
-const presetButtonsHtml = dailyPresets.map((p) =>
-  `<button type="button" class="goal-btn" data-cat="${escapeHtml(p.category)}" data-worth="${Number(p.defaultWorth)}">+ ${escapeHtml(p.label)} (${fmt(p.defaultWorth)})</button>`
-).join("\n          ");
-
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -158,43 +156,27 @@ h1 { font-size: 28px; display: flex; align-items: center; gap: 10px; }
 .env-badge { display: none; font-size: 11px; font-weight: 700; letter-spacing: .6px; padding: 4px 10px; border-radius: 999px; background: rgba(240,193,75,.16); color: var(--gold); border: 1px solid rgba(240,193,75,.4); }
 .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
 
-.hero-row { display: grid; grid-template-columns: 1fr 1.45fr; gap: 14px; margin-bottom: 14px; }
-@media (max-width: 820px) { .hero-row { grid-template-columns: 1fr; } }
+.hero-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 760px) { .hero-row { grid-template-columns: 1fr; } }
 .card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 18px 18px;
+  padding: 16px 18px;
 }
 .hero-worth { display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, #142c44, var(--card)); border-color: #355b7d; }
-.hero-worth .value { font-size: 36px; font-weight: 800; margin-top: 8px; color: var(--gold); letter-spacing: -0.5px; }
-.worth-delta { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--green); }
-.goal-card { background: linear-gradient(145deg, #132940, var(--card)); border-color: #355b7d; }
-.goal-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.goal-nums { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
-.goal-current { font-size: 28px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+.hero-worth .value { font-size: 32px; font-weight: 800; margin-top: 6px; color: var(--gold); letter-spacing: -0.5px; }
+.goal-card { display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, #132940, var(--card)); border-color: #355b7d; }
+.goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.goal-nums { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.goal-current { font-size: 26px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
 .goal-current.reached { color: var(--green); }
-.goal-target { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.goal-status { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(240,193,75,.14); color: var(--gold); border: 1px solid rgba(240,193,75,.35); }
+.goal-target { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.goal-status { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(240,193,75,.14); color: var(--gold); border: 1px solid rgba(240,193,75,.35); white-space: nowrap; }
 .goal-status.reached { background: rgba(62,207,142,.15); color: var(--green); border-color: rgba(62,207,142,.4); }
-.progress-track { width: 100%; height: 10px; background: #0d1d2e; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 12px 0 10px; }
-.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #ffd970); border-radius: 999px; transition: width .25s ease, background .25s ease; }
+.progress-track { width: 100%; height: 8px; background: #0d1d2e; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 10px 0 8px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #ffd970); border-radius: 999px; }
 .progress-fill.reached { background: linear-gradient(90deg, #2bb673, var(--green)); }
-.goal-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.goal-btn { background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s; }
-.goal-btn:hover { border-color: var(--gold); background: #203d56; }
-.goal-custom { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
-.goal-custom select, .goal-custom input { background: #0d1d2e; color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 5px 8px; font-size: 12px; }
-.goal-custom input[type="text"] { flex: 1; min-width: 120px; }
-.goal-custom input[type="number"] { width: 88px; }
-.goal-add-btn { background: rgba(62,207,142,.16); color: var(--green); border: 1px solid rgba(62,207,142,.45); border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.goal-add-btn:hover { background: rgba(62,207,142,.26); }
-.goal-reset-btn { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 7px; padding: 4px 9px; font-size: 11px; cursor: pointer; }
-.goal-reset-btn:hover { color: var(--red); border-color: var(--red); }
-.goal-log { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.goal-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(91,159,212,.12); border: 1px solid rgba(91,159,212,.35); border-radius: 6px; padding: 2px 8px; font-size: 11px; color: var(--text); }
-.goal-chip button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 12px; line-height: 1; }
-.goal-chip button:hover { color: var(--red); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
 .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
@@ -272,57 +254,32 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
     <h1><img src="/favicon.jpeg" alt="SGSS Logo" class="brand-icon"> SGSS Financial Dashboard</h1>
     <span id="env-badge" class="env-badge">DEV WORKER ENVIRONMENT</span>
   </div>
-  <p class="sub">Net worth &amp; daily creation goal ($2,500/day) · YouTube channel (@sgss-1) · Amazon &amp; YouBooks books · Websites, Android &amp; Windows apps · Spend ($0) &nbsp;·&nbsp; Updated ${fmtDate(data.lastUpdated)}</p>
+  <p class="sub">Net worth &amp; monthly creation goal ($75k/mo) · YouTube Channel (@sgss-1) · Amazon &amp; YouBooks books · Websites, Android &amp; Windows apps · Spend ($0) &nbsp;·&nbsp; Updated ${fmtDate(data.lastUpdated)}</p>
 
   <div class="hero-row">
     <div class="card hero-worth">
       <div>
         <div class="label">Total Estimated Net Worth</div>
-        <div class="value" id="net-worth-display">${fmt(totalWorth)}</div>
-        <div class="worth-delta" id="worth-delta-display" style="display:none"></div>
+        <div class="value">${fmt(totalWorth)}</div>
       </div>
-      <div class="hint">Combined asset value across games, websites, Android apps, Windows apps, published books &amp; @sgss-1 YouTube</div>
+      <div class="hint">Across games, websites, Android apps, Windows apps, published books &amp; YouTube Channel</div>
     </div>
 
     <div class="card goal-card">
-      <div class="goal-top">
-        <div>
-          <div class="label">🎯 Daily Creation Goal (${todayIso})</div>
-          <div class="goal-nums">
-            <span class="goal-current" id="goal-current">${fmt(repoAddedWorthToday)}</span>
-            <span class="goal-target">/ ${fmt(dailyTarget)} added today</span>
-          </div>
+      <div>
+        <div class="goal-top">
+          <div class="label">🎯 Monthly Creation Goal (${escapeHtml(monthLabel)})</div>
+          <span class="goal-status${monthlyReached ? " reached" : ""}">${monthlyReached ? `Goal Reached (${monthlyPct}%)` : `${fmt(monthlyLeft)} left · ${monthlyPct}%`}</span>
         </div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <span class="goal-status" id="goal-status">${fmt(Math.max(0, dailyTarget - repoAddedWorthToday))} left</span>
-          <button type="button" class="goal-reset-btn" id="goal-reset-btn" title="Clear logged items for today">Reset</button>
+        <div class="goal-nums">
+          <span class="goal-current${monthlyReached ? " reached" : ""}">${fmt(monthlyAdded)}</span>
+          <span class="goal-target">/ ${fmt(monthlyTarget)} added this month</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill${monthlyReached ? " reached" : ""}" style="width:${monthlyPct}%"></div>
         </div>
       </div>
-
-      <div class="progress-track">
-        <div class="progress-fill" id="goal-progress-fill"></div>
-      </div>
-
-      <div class="hint">Create &amp; publish books ($1,000–$2,000 ea · ~2 books/day), games, websites, Android apps, or Windows apps to hit +${fmt(dailyTarget)}/day toward net worth.</div>
-
-      <div class="goal-actions" id="goal-presets">
-          ${presetButtonsHtml}
-      </div>
-
-      <form class="goal-custom" id="goal-custom-form">
-        <select id="goal-cat">
-          <option value="Book">Book</option>
-          <option value="Game">Game</option>
-          <option value="Website">Website</option>
-          <option value="Android App">Android App</option>
-          <option value="Windows App">Windows App</option>
-        </select>
-        <input id="goal-name" type="text" placeholder="Title created today (optional)" maxlength="60">
-        <input id="goal-amount" type="number" min="50" step="50" value="1250" aria-label="Estimated worth USD">
-        <button type="submit" class="goal-add-btn">+ Log</button>
-      </form>
-
-      <div class="goal-log" id="goal-log"></div>
+      <div class="hint">${monthlyEntries.length} addition${monthlyEntries.length === 1 ? "" : "s"} tracked this month · Updated when new books, games, websites, Android or Windows apps are reported.</div>
     </div>
   </div>
 
@@ -368,20 +325,20 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
     <div class="mini-card">
       <div class="m-label">📚 Published Books (${pct(booksWorth)}%)</div>
       <div class="m-val">${fmt(booksWorth)}</div>
-      <div class="m-sub">${bookBreakdown.amazonCount ?? 2} Amazon · ${bookBreakdown.youbooksCount ?? 12} YouBooks · ${bookBreakdown.youtubeFreeCount ?? 4} YouTube free</div>
+      <div class="m-sub">${bookBreakdown.amazonCount ?? 2} Amazon · ${bookBreakdown.youbooksCount ?? 12} YouBooks · ${bookBreakdown.youtubeFreeCount ?? 5} YouTube free</div>
     </div>
     <div class="mini-card">
       <div class="m-label">📺 YouTube Channel (${pct(mediaWorth)}%)</div>
       <div class="m-val">${fmt(mediaWorth)}</div>
-      <div class="m-sub">@sgss-1 · 157 videos · 4,804 views · 14 subs</div>
+      <div class="m-sub">@sgss-1 · ${ytVideos} videos · ${ytViews} views · ${ytSubs} subs</div>
     </div>
   </div>
 
   <section>
-    <h2>📺 YouTube Channel &amp; Media Assets <span class="muted" style="font-weight:400;font-size:14px">(${media.length}) · ${fmt(mediaWorth)}</span></h2>
+    <h2>📺 YouTube Channel <span class="muted" style="font-weight:400;font-size:14px">(${media.length}) · ${fmt(mediaWorth)}</span></h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Asset</th><th>Details</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
+        <thead><tr><th>Channel</th><th>Details</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
         <tbody>${productRows(media, "📺")}</tbody>
       </table>
     </div>
@@ -395,7 +352,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
         <tbody>${productRows(books, "📖")}</tbody>
       </table>
     </div>
-    <p class="note">Only books available on <strong>Amazon</strong> (${bookBreakdown.amazonCount ?? 2}), inside the <strong>YouBooks</strong> app (${bookBreakdown.youbooksCount ?? 12}), or published free as narrated <strong>YouTube audiobooks</strong> (${bookBreakdown.youtubeFreeCount ?? 4}) are counted. Unpublished GitHub-only drafts are excluded.</p>
+    <p class="note">Only books available on <strong>Amazon</strong> (${bookBreakdown.amazonCount ?? 2}), inside the <strong>YouBooks</strong> app (${bookBreakdown.youbooksCount ?? 12}), or published free as narrated <strong>YouTube audiobooks</strong> (${ytSeries}) are counted. Unpublished GitHub-only drafts are excluded.</p>
   </section>
 
   <section>
@@ -495,123 +452,9 @@ if (location.hostname.includes("-dev.")) {
   var b = document.getElementById("env-badge");
   if (b) b.style.display = "inline-block";
 }
-
-(function() {
-  var BASE_WORTH = ${totalWorth};
-  var REPO_ADDED_TODAY = ${repoAddedWorthToday};
-  var DAILY_TARGET = ${dailyTarget};
-  var TODAY_KEY = "sgss_daily_goal_" + new Date().toISOString().slice(0, 10);
-
-  var netWorthEl = document.getElementById("net-worth-display");
-  var worthDeltaEl = document.getElementById("worth-delta-display");
-  var goalCurrentEl = document.getElementById("goal-current");
-  var goalStatusEl = document.getElementById("goal-status");
-  var goalFillEl = document.getElementById("goal-progress-fill");
-  var goalLogEl = document.getElementById("goal-log");
-  var customForm = document.getElementById("goal-custom-form");
-  var presetsEl = document.getElementById("goal-presets");
-  var resetBtn = document.getElementById("goal-reset-btn");
-
-  function fmtUsd(n) {
-    return "$" + Math.round(n).toLocaleString("en-US");
-  }
-
-  function loadItems() {
-    try {
-      var parsed = JSON.parse(localStorage.getItem(TODAY_KEY) || "[]");
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveItems(items) {
-    try {
-      localStorage.setItem(TODAY_KEY, JSON.stringify(items));
-    } catch (e) {}
-  }
-
-  function render() {
-    var items = loadItems();
-    var localAdded = items.reduce(function(s, it) { return s + (Number(it.worth) || 0); }, 0);
-    var addedTotal = REPO_ADDED_TODAY + localAdded;
-    var pct = Math.min(100, Math.round((addedTotal / DAILY_TARGET) * 100));
-    var reached = addedTotal >= DAILY_TARGET;
-
-    netWorthEl.textContent = fmtUsd(BASE_WORTH + localAdded);
-    if (localAdded > 0) {
-      worthDeltaEl.style.display = "inline-block";
-      worthDeltaEl.textContent = "+ " + fmtUsd(localAdded) + " logged today";
-    } else {
-      worthDeltaEl.style.display = "none";
-    }
-
-    goalCurrentEl.textContent = fmtUsd(addedTotal);
-    goalCurrentEl.classList.toggle("reached", reached);
-    goalFillEl.style.width = pct + "%";
-    goalFillEl.classList.toggle("reached", reached);
-    goalStatusEl.classList.toggle("reached", reached);
-    goalStatusEl.textContent = reached
-      ? "Goal Reached (" + pct + "%)"
-      : fmtUsd(DAILY_TARGET - addedTotal) + " to go (" + pct + "%)";
-
-    goalLogEl.innerHTML = "";
-    items.forEach(function(it, idx) {
-      var chip = document.createElement("span");
-      chip.className = "goal-chip";
-      var label = (it.name ? it.name + " · " : "") + it.category + " (" + fmtUsd(it.worth) + ")";
-      chip.appendChild(document.createTextNode(label));
-      var rm = document.createElement("button");
-      rm.type = "button";
-      rm.textContent = "×";
-      rm.title = "Remove";
-      rm.addEventListener("click", function() {
-        var next = loadItems();
-        next.splice(idx, 1);
-        saveItems(next);
-        render();
-      });
-      chip.appendChild(rm);
-      goalLogEl.appendChild(chip);
-    });
-  }
-
-  presetsEl.addEventListener("click", function(e) {
-    var btn = e.target.closest(".goal-btn");
-    if (!btn) return;
-    var items = loadItems();
-    items.push({
-      category: btn.getAttribute("data-cat") || "Asset",
-      name: "",
-      worth: Number(btn.getAttribute("data-worth")) || 1250
-    });
-    saveItems(items);
-    render();
-  });
-
-  customForm.addEventListener("submit", function(e) {
-    e.preventDefault();
-    var cat = document.getElementById("goal-cat").value;
-    var name = document.getElementById("goal-name").value.trim();
-    var amount = Number(document.getElementById("goal-amount").value) || 0;
-    if (amount <= 0) return;
-    var items = loadItems();
-    items.push({ category: cat, name: name, worth: amount });
-    saveItems(items);
-    document.getElementById("goal-name").value = "";
-    render();
-  });
-
-  resetBtn.addEventListener("click", function() {
-    saveItems([]);
-    render();
-  });
-
-  render();
-})();
 </script>
 </body>
 </html>`;
 
 writeFileSync(join(root, "index.html"), html);
-console.log(`✅ Dashboard generated. Net worth: ${fmt(totalWorth)} · Daily goal: ${fmt(dailyTarget)}/day.`);
+console.log(`✅ Dashboard generated. Net worth: ${fmt(totalWorth)} · Monthly goal: ${fmt(monthlyAdded)} / ${fmt(monthlyTarget)} (${monthlyPct}%).`);

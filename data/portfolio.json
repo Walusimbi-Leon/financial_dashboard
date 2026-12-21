@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T08:54:10.582Z",
+  "lastUpdated": "2026-12-21T09:17:46.238Z",
   "currency": "USD",
   "summary": {
     "totalPortfolioWorth": 111400,
@@ -10,7 +10,7 @@
       "totalPublished": 13,
       "amazonCount": 2,
       "youbooksCount": 12,
-      "youtubeFreeCount": 4,
+      "youtubeFreeCount": 5,
       "unpublishedExcluded": true
     },
     "note": "Estimated development cost and asset valuation across SGSS games, apps, Amazon & YouBooks books, free YouTube audiobooks, and the @sgss-1 YouTube channel. Unpublished GitHub-only book drafts are excluded."
@@ -108,8 +108,14 @@
         "repo": "@sgss-1",
         "url": "https://www.youtube.com/@sgss-1",
         "estimatedWorth": 3500,
-        "type": "YouTube Channel · 157 videos · 4,804 views · 14 subscribers · 4 audiobook series",
-        "status": "Active Channel"
+        "type": "YouTube Channel · 160 videos · 4,817 views · 14 subscribers · 5 audiobook series",
+        "status": "Active Channel",
+        "stats": {
+          "videos": 160,
+          "views": 4817,
+          "subscribers": 14,
+          "audiobookSeries": 5
+        }
       }
     ],
     "books": [
@@ -204,10 +210,10 @@
       {
         "name": "The Life of Adolf Hitler",
         "repo": "THE-LIFE-OF-ADOLF-HITLER",
-        "url": "https://youbooks.walusimbileon1.workers.dev/",
+        "url": "https://www.youtube.com/watch?v=YJ3UQ8Fy5ys",
         "estimatedWorth": 1100,
-        "type": "Historical Biography · 17 chapters · YouBooks Edition",
-        "status": "YouBooks Live"
+        "type": "Historical Biography · 17 chapters · YouBooks + YouTube Audiobook",
+        "status": "YouBooks + YouTube Free"
       },
       {
         "name": "My Little Attachment",
@@ -539,8 +545,10 @@
     ],
     "windowsApps": []
   },
-  "dailyGoal": {
-    "target": 2500,
+  "monthlyGoal": {
+    "target": 75000,
+    "month": "2026-12",
+    "monthLabel": "December 2026",
     "currency": "USD",
     "eligibleCategories": [
       "Books",
@@ -549,32 +557,19 @@
       "Android Apps",
       "Windows Apps"
     ],
-    "note": "Daily target of $2,500 added to net worth by creating books ($1,000-$2,000), games, websites, Android apps, or Windows apps.",
-    "presets": [
+    "note": "Monthly target of $75,000 added toward net worth. Updated whenever new books, games, websites, Android apps, or Windows apps are reported.",
+    "entries": [
       {
-        "category": "Book",
-        "label": "Book",
-        "defaultWorth": 1250
-      },
-      {
-        "category": "Game",
-        "label": "Game",
-        "defaultWorth": 2500
-      },
-      {
-        "category": "Website",
-        "label": "Website",
-        "defaultWorth": 1800
-      },
-      {
+        "date": "2026-12-20",
         "category": "Android App",
-        "label": "Android App",
-        "defaultWorth": 900
+        "name": "SGSS Voice Recorder",
+        "worth": 900
       },
       {
-        "category": "Windows App",
-        "label": "Windows App",
-        "defaultWorth": 1500
+        "date": "2026-12-21",
+        "category": "Android App",
+        "name": "SGSS Video Player",
+        "worth": 1100
       }
     ]
   }
