@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-20T08:16:45.652Z",
+  "lastUpdated": "2026-12-21T08:54:10.582Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 110300,
+    "totalPortfolioWorth": 111400,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 53,
+    "productCount": 54,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -526,6 +526,14 @@
         "url": "https://github.com/Walusimbi-Leon/Songs-player/releases/latest",
         "estimatedWorth": 800,
         "type": "Free, ad-free, offline Android music player (Version-2026.12.20 APK)",
+        "status": "Live"
+      },
+      {
+        "name": "SGSS Video Player",
+        "repo": "Walusimbi-Leon/SGSS-Video-Player",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Video-Player/releases/latest",
+        "estimatedWorth": 1100,
+        "type": "Free, 100% offline LibVLC Android & Chromebook video player (Lite v2.1.0 APKs)",
         "status": "Live"
       }
     ],

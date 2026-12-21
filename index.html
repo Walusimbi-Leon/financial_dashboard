@@ -150,13 +150,13 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
     <h1><img src="/favicon.jpeg" alt="SGSS Logo" class="brand-icon"> SGSS Financial Dashboard</h1>
     <span id="env-badge" class="env-badge">DEV WORKER ENVIRONMENT</span>
   </div>
-  <p class="sub">Net worth &amp; daily creation goal ($2,500/day) · YouTube channel (@sgss-1) · Amazon &amp; YouBooks books · Websites, Android &amp; Windows apps · Spend ($0) &nbsp;·&nbsp; Updated 20 Dec 2026, 08:16 UTC</p>
+  <p class="sub">Net worth &amp; daily creation goal ($2,500/day) · YouTube channel (@sgss-1) · Amazon &amp; YouBooks books · Websites, Android &amp; Windows apps · Spend ($0) &nbsp;·&nbsp; Updated 21 Dec 2026, 08:54 UTC</p>
 
   <div class="hero-row">
     <div class="card hero-worth">
       <div>
         <div class="label">Total Estimated Net Worth</div>
-        <div class="value" id="net-worth-display">$110,300</div>
+        <div class="value" id="net-worth-display">$111,400</div>
         <div class="worth-delta" id="worth-delta-display" style="display:none"></div>
       </div>
       <div class="hint">Combined asset value across games, websites, Android apps, Windows apps, published books &amp; @sgss-1 YouTube</div>
@@ -165,7 +165,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
     <div class="card goal-card">
       <div class="goal-top">
         <div>
-          <div class="label">🎯 Daily Creation Goal (2026-12-20)</div>
+          <div class="label">🎯 Daily Creation Goal (2026-12-21)</div>
           <div class="goal-nums">
             <span class="goal-current" id="goal-current">$0</span>
             <span class="goal-target">/ $2,500 added today</span>
@@ -221,8 +221,8 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
     </div>
     <div class="card">
       <div class="label">Assets &amp; Products Tracked</div>
-      <div class="value" style="color:var(--purple)">53</div>
-      <div class="hint">18 Games · 18 Websites · 3 Android Apps · 0 Windows Apps · 13 Books · 1 Channel</div>
+      <div class="value" style="color:var(--purple)">54</div>
+      <div class="hint">18 Games · 18 Websites · 4 Android Apps · 0 Windows Apps · 13 Books · 1 Channel</div>
     </div>
   </div>
 
@@ -233,14 +233,14 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
       <div class="m-sub">18 active Discord &amp; web games</div>
     </div>
     <div class="mini-card">
-      <div class="m-label">🌐 Websites (34%)</div>
+      <div class="m-label">🌐 Websites (33%)</div>
       <div class="m-val">$37,300</div>
       <div class="m-sub">18 deployed web platforms &amp; Workers</div>
     </div>
     <div class="mini-card">
-      <div class="m-label">📱 Android Apps (2%)</div>
-      <div class="m-val">$2,600</div>
-      <div class="m-sub">3 mobile Android applications</div>
+      <div class="m-label">📱 Android Apps (3%)</div>
+      <div class="m-val">$3,700</div>
+      <div class="m-sub">4 mobile Android applications</div>
     </div>
     <div class="mini-card">
       <div class="m-label">🪟 Windows Apps (0%)</div>
@@ -597,7 +597,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
   </section>
 
   <section>
-    <h2>📱 Android Apps <span class="muted" style="font-weight:400;font-size:14px">(3) · $2,600</span></h2>
+    <h2>📱 Android Apps <span class="muted" style="font-weight:400;font-size:14px">(4) · $3,700</span></h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>App</th><th>Type</th><th>Status</th><th class="worth">Est. Worth</th></tr></thead>
@@ -618,6 +618,12 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
         <td>Free, ad-free, offline Android music player (Version-2026.12.20 APK)</td>
         <td><span class="badge badge-green">Live</span></td>
         <td class="worth">$800</td>
+      </tr>
+      <tr>
+        <td class="name">📱 <a href="https://github.com/Walusimbi-Leon/SGSS-Video-Player/releases/latest" target="_blank" rel="noopener">SGSS Video Player</a></td>
+        <td>Free, 100% offline LibVLC Android &amp; Chromebook video player (Lite v2.1.0 APKs)</td>
+        <td><span class="badge badge-green">Live</span></td>
+        <td class="worth">$1,100</td>
       </tr></tbody>
       </table>
     </div>
@@ -750,7 +756,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
   </section>
 
   <footer>
-    SGSS · Walusimbi Leon · Generated 20 Dec 2026, 08:16 UTC ·
+    SGSS · Walusimbi Leon · Generated 21 Dec 2026, 08:54 UTC ·
     <a href="https://github.com/Walusimbi-Leon/financial_dashboard" target="_blank" rel="noopener">Source</a> ·
     Data driven by <code>data/portfolio.json</code>
   </footer>
@@ -762,7 +768,7 @@ if (location.hostname.includes("-dev.")) {
 }
 
 (function() {
-  var BASE_WORTH = 110300;
+  var BASE_WORTH = 111400;
   var REPO_ADDED_TODAY = 0;
   var DAILY_TARGET = 2500;
   var TODAY_KEY = "sgss_daily_goal_" + new Date().toISOString().slice(0, 10);
