@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-21T19:11:19.468Z",
+  "lastUpdated": "2026-12-21T20:10:50.796Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 112600,
+    "totalPortfolioWorth": 113300,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 55,
+    "productCount": 56,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -549,6 +549,14 @@
         "estimatedWorth": 1200,
         "type": "Free, open-source system-wide parametric EQ, multiband compressor, limiter & visualizer (Version-2026.12.21 APK)",
         "status": "Live"
+      },
+      {
+        "name": "SGSS Calculator",
+        "repo": "Walusimbi-Leon/SGSS-Calculator",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Calculator/releases/latest",
+        "estimatedWorth": 700,
+        "type": "Free, open-source, lightweight Android scientific & everyday calculator (Version-2026.12.21 APK)",
+        "status": "Live"
       }
     ],
     "windowsApps": []
@@ -584,6 +592,12 @@
         "category": "Android App",
         "name": "Audio Equalizer",
         "worth": 1200
+      },
+      {
+        "date": "2026-12-21",
+        "category": "Android App",
+        "name": "SGSS Calculator",
+        "worth": 700
       }
     ]
   }
