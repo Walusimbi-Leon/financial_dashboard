@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-21T09:17:46.238Z",
+  "lastUpdated": "2026-12-21T19:11:19.468Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 111400,
+    "totalPortfolioWorth": 112600,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 54,
+    "productCount": 55,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -541,6 +541,14 @@
         "estimatedWorth": 1100,
         "type": "Free, 100% offline LibVLC Android & Chromebook video player (Lite v2.1.0 APKs)",
         "status": "Live"
+      },
+      {
+        "name": "Audio Equalizer",
+        "repo": "Walusimbi-Leon/Audio-Equalizer",
+        "url": "https://github.com/Walusimbi-Leon/Audio-Equalizer/releases/latest",
+        "estimatedWorth": 1200,
+        "type": "Free, open-source system-wide parametric EQ, multiband compressor, limiter & visualizer (Version-2026.12.21 APK)",
+        "status": "Live"
       }
     ],
     "windowsApps": []
@@ -570,6 +578,12 @@
         "category": "Android App",
         "name": "SGSS Video Player",
         "worth": 1100
+      },
+      {
+        "date": "2026-12-21",
+        "category": "Android App",
+        "name": "Audio Equalizer",
+        "worth": 1200
       }
     ]
   }
