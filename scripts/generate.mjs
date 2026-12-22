@@ -320,7 +320,7 @@ footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 1
     <div class="mini-card">
       <div class="m-label">🪟 Windows Apps (${pct(windowsWorth)}%)</div>
       <div class="m-val">${fmt(windowsWorth)}</div>
-      <div class="m-sub">${windowsApps.length} desktop apps (upcoming)</div>
+      <div class="m-sub">${windowsApps.length === 0 ? "0 desktop apps (upcoming)" : `${windowsApps.length} desktop Windows application${windowsApps.length === 1 ? "" : "s"}`}</div>
     </div>
     <div class="mini-card">
       <div class="m-label">📚 Published Books (${pct(booksWorth)}%)</div>
