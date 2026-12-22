@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T19:02:35.532Z",
+  "lastUpdated": "2026-12-22T19:18:01.357Z",
   "currency": "USD",
   "summary": {
     "totalPortfolioWorth": 116100,
@@ -562,8 +562,8 @@
     "windowsApps": [
       {
         "name": "SGSS Screen Capture",
-        "repo": "English-Hub1/SGSS-Screen-Capture",
-        "url": "https://github.com/English-Hub1/SGSS-Screen-Capture/releases/latest",
+        "repo": "Walusimbi-Leon/SGSS-Screen-Capture",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Screen-Capture/releases/latest",
         "estimatedWorth": 2800,
         "type": "Free, open-source (GPL-3.0) Windows x64 screen capture, FFmpeg recorder, image editor & productivity suite (.NET 11, Version-2026.12.22 EXE)",
         "status": "Live"
