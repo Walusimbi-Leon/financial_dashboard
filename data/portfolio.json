@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-23T10:48:13.893Z",
+  "lastUpdated": "2026-12-23T19:52:50.269Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 123600,
+    "totalPortfolioWorth": 125800,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 60,
+    "productCount": 61,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -591,6 +591,14 @@
         "estimatedWorth": 2500,
         "type": "Free, open-source (MIT) Windows x64 offline developer Swiss Army knife with Monaco Editor, converters, encoders, formatters, generators & graphic tools (C#, Version-2026.12.23 EXE)",
         "status": "Live"
+      },
+      {
+        "name": "SGSS Share App",
+        "repo": "Walusimbi-Leon/SGSS-Share-App",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Share-App/releases/latest",
+        "estimatedWorth": 2200,
+        "type": "Free, open-source (Apache-2.0) Windows x64 offline LAN file, folder & message sharing app with end-to-end TLS encryption (Flutter/Dart, Version-2026.12.23 EXE)",
+        "status": "Live"
       }
     ]
   },
@@ -655,6 +663,12 @@
         "category": "Windows App",
         "name": "SGSS Dev Toolbox",
         "worth": 2500
+      },
+      {
+        "date": "2026-12-23",
+        "category": "Windows App",
+        "name": "SGSS Share App",
+        "worth": 2200
       }
     ]
   }
