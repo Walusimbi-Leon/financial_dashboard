@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-22T20:14:09.860Z",
+  "lastUpdated": "2026-12-23T05:31:47.885Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 118700,
+    "totalPortfolioWorth": 121100,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 58,
+    "productCount": 59,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -575,6 +575,14 @@
         "estimatedWorth": 2600,
         "type": "Free, open-source (GPL-2.0) Windows x64 lossless video & audio editor with bundled FFmpeg/FFprobe (Electron/TypeScript, Version-2026.12.22 EXE)",
         "status": "Live"
+      },
+      {
+        "name": "SGSS Media Player",
+        "repo": "Walusimbi-Leon/SGSS-Media-Player",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Media-Player/releases/latest",
+        "estimatedWorth": 2400,
+        "type": "Free, open-source (GPL-3.0) Windows x64 Fluent video & audio player powered by LibVLC with playlists, visualizers, PiP & subtitles (C#, Version-2026.12.23 EXE)",
+        "status": "Live"
       }
     ]
   },
@@ -627,6 +635,12 @@
         "category": "Windows App",
         "name": "SGSS Video Editor",
         "worth": 2600
+      },
+      {
+        "date": "2026-12-22",
+        "category": "Windows App",
+        "name": "SGSS Media Player",
+        "worth": 2400
       }
     ]
   }
