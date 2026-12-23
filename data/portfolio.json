@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-23T05:31:47.885Z",
+  "lastUpdated": "2026-12-23T10:48:13.893Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 121100,
+    "totalPortfolioWorth": 123600,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 59,
+    "productCount": 60,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -583,6 +583,14 @@
         "estimatedWorth": 2400,
         "type": "Free, open-source (GPL-3.0) Windows x64 Fluent video & audio player powered by LibVLC with playlists, visualizers, PiP & subtitles (C#, Version-2026.12.23 EXE)",
         "status": "Live"
+      },
+      {
+        "name": "SGSS Dev Toolbox",
+        "repo": "Walusimbi-Leon/SGSS-Dev-Toolbox",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Dev-Toolbox/releases/latest",
+        "estimatedWorth": 2500,
+        "type": "Free, open-source (MIT) Windows x64 offline developer Swiss Army knife with Monaco Editor, converters, encoders, formatters, generators & graphic tools (C#, Version-2026.12.23 EXE)",
+        "status": "Live"
       }
     ]
   },
@@ -641,6 +649,12 @@
         "category": "Windows App",
         "name": "SGSS Media Player",
         "worth": 2400
+      },
+      {
+        "date": "2026-12-23",
+        "category": "Windows App",
+        "name": "SGSS Dev Toolbox",
+        "worth": 2500
       }
     ]
   }
