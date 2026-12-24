@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-24T11:42:13.073Z",
+  "lastUpdated": "2026-12-24T13:12:24.708Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 129000,
+    "totalPortfolioWorth": 130800,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 63,
+    "productCount": 64,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -573,6 +573,14 @@
         "estimatedWorth": 2200,
         "type": "Free, open-source (Apache-2.0) offline Material You Android image studio: 600+ filters, 16+ format conversions, OCR, background removal, collage, EXIF & PDF tools (Kotlin, Version-2026.12.24 APK)",
         "status": "Live"
+      },
+      {
+        "name": "SGSS Books Reader",
+        "repo": "Walusimbi-Leon/SGSS-Books-Reader",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Books-Reader/releases/latest",
+        "estimatedWorth": 1800,
+        "type": "Free, open-source (GPL-3.0) offline Android ebook, PDF, DjVu & comic reader (MuPDF 1.28.6 + PDFium + libmobi + TTS MP3 recording, Version-2026.12.24 APK)",
+        "status": "Live"
       }
     ],
     "windowsApps": [
@@ -697,6 +705,12 @@
         "category": "Android App",
         "name": "SGSS Image Studio",
         "worth": 2200
+      },
+      {
+        "date": "2026-12-24",
+        "category": "Android App",
+        "name": "SGSS Books Reader",
+        "worth": 1800
       }
     ]
   }
