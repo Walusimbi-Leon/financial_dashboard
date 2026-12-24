@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-23T19:52:50.269Z",
+  "lastUpdated": "2026-12-24T05:24:03.771Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 125800,
+    "totalPortfolioWorth": 126800,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 61,
+    "productCount": 62,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -557,6 +557,14 @@
         "estimatedWorth": 700,
         "type": "Free, open-source, lightweight Android scientific & everyday calculator (Version-2026.12.21 APK)",
         "status": "Live"
+      },
+      {
+        "name": "SGSS Share App (Android)",
+        "repo": "Walusimbi-Leon/SGSS-Share-App",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Share-App/releases/latest",
+        "estimatedWorth": 1000,
+        "type": "Free, open-source (Apache-2.0) Android offline LAN file, folder & message sharing app with end-to-end TLS encryption (org.sgss.shareapp, Version-2026.12.23 APKs)",
+        "status": "Live"
       }
     ],
     "windowsApps": [
@@ -669,6 +677,12 @@
         "category": "Windows App",
         "name": "SGSS Share App",
         "worth": 2200
+      },
+      {
+        "date": "2026-12-23",
+        "category": "Android App",
+        "name": "SGSS Share App (Android)",
+        "worth": 1000
       }
     ]
   }
