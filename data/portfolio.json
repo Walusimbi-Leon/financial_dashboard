@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-24T05:24:03.771Z",
+  "lastUpdated": "2026-12-24T11:42:13.073Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 126800,
+    "totalPortfolioWorth": 129000,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 62,
+    "productCount": 63,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -565,6 +565,14 @@
         "estimatedWorth": 1000,
         "type": "Free, open-source (Apache-2.0) Android offline LAN file, folder & message sharing app with end-to-end TLS encryption (org.sgss.shareapp, Version-2026.12.23 APKs)",
         "status": "Live"
+      },
+      {
+        "name": "SGSS Image Studio",
+        "repo": "Walusimbi-Leon/SGSS-Image-Studio",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Image-Studio/releases/latest",
+        "estimatedWorth": 2200,
+        "type": "Free, open-source (Apache-2.0) offline Material You Android image studio: 600+ filters, 16+ format conversions, OCR, background removal, collage, EXIF & PDF tools (Kotlin, Version-2026.12.24 APK)",
+        "status": "Live"
       }
     ],
     "windowsApps": [
@@ -683,6 +691,12 @@
         "category": "Android App",
         "name": "SGSS Share App (Android)",
         "worth": 1000
+      },
+      {
+        "date": "2026-12-24",
+        "category": "Android App",
+        "name": "SGSS Image Studio",
+        "worth": 2200
       }
     ]
   }
