@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-24T13:56:06.638Z",
+  "lastUpdated": "2026-12-25T03:04:02.804Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 132200,
+    "totalPortfolioWorth": 136200,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 65,
+    "productCount": 67,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -589,6 +589,14 @@
         "estimatedWorth": 1400,
         "type": "Free, open-source (GPL-3.0) offline Android 2FA authenticator with AES-256-GCM vault, biometrics, FLAG_SECURE, 12+ importers & encrypted auto-backups (Java, Version-2026.12.24 APK)",
         "status": "Live"
+      },
+      {
+        "name": "SGSS Notepad (Android)",
+        "repo": "Walusimbi-Leon/SGSS-Notepad-Android",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Notepad-Android/releases/latest",
+        "estimatedWorth": 1400,
+        "type": "Free, open-source (AGPL-3.0-or-later) offline-first Android Markdown note-taking & to-do app with E2EE, biometrics, voice notes, KaTeX & attachments (Version-2026.12.25 APK)",
+        "status": "Live"
       }
     ],
     "windowsApps": [
@@ -630,6 +638,14 @@
         "url": "https://github.com/Walusimbi-Leon/SGSS-Share-App/releases/latest",
         "estimatedWorth": 2200,
         "type": "Free, open-source (Apache-2.0) Windows x64 offline LAN file, folder & message sharing app with end-to-end TLS encryption (Flutter/Dart, Version-2026.12.23 EXE)",
+        "status": "Live"
+      },
+      {
+        "name": "SGSS Notepad (Windows)",
+        "repo": "Walusimbi-Leon/SGSS-Notepad-Windows",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Notepad-Windows/releases/latest",
+        "estimatedWorth": 2600,
+        "type": "Free, open-source (AGPL-3.0-or-later) Windows 10/11 x64 dual Markdown/WYSIWYG note-taking & to-do suite with E2EE, KaTeX, Mermaid, OCR, PDF viewer & revision history (Version-2026.12.25 EXE)",
         "status": "Live"
       }
     ]
@@ -725,6 +741,18 @@
         "category": "Android App",
         "name": "SGSS Authenticator",
         "worth": 1400
+      },
+      {
+        "date": "2026-12-24",
+        "category": "Android App",
+        "name": "SGSS Notepad (Android)",
+        "worth": 1400
+      },
+      {
+        "date": "2026-12-24",
+        "category": "Windows App",
+        "name": "SGSS Notepad (Windows)",
+        "worth": 2600
       }
     ]
   }
