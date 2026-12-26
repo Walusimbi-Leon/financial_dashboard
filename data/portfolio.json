@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-26T07:10:10.023Z",
+  "lastUpdated": "2026-12-26T08:56:53.388Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 139000,
+    "totalPortfolioWorth": 140800,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 68,
+    "productCount": 69,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -597,6 +597,14 @@
         "estimatedWorth": 1400,
         "type": "Free, open-source (AGPL-3.0-or-later) offline-first Android Markdown note-taking & to-do app with E2EE, biometrics, voice notes, KaTeX & attachments (Version-2026.12.25 APK)",
         "status": "Live"
+      },
+      {
+        "name": "Keys Vault",
+        "repo": "Walusimbi-Leon/Keys-Vault",
+        "url": "https://github.com/Walusimbi-Leon/Keys-Vault/releases/latest",
+        "estimatedWorth": 1800,
+        "type": "Free, open-source (GPL-3.0) offline Android KeePass .kdb/.kdbx (3.1/4.x) password & passkey manager with AES-256/Twofish/ChaCha20, Argon2d/Argon2id, biometric unlock, native Autofill & Passkeys, Magikeyboard, TOTP/HOTP 2FA & zero internet permission (Version-2026.12.26 APK, 16.40 MB)",
+        "status": "Live"
       }
     ],
     "windowsApps": [
@@ -767,6 +775,12 @@
         "category": "Windows App",
         "name": "SGSS Keys Vault",
         "worth": 2800
+      },
+      {
+        "date": "2026-12-26",
+        "category": "Android App",
+        "name": "Keys Vault",
+        "worth": 1800
       }
     ]
   }
