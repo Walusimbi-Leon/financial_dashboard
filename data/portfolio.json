@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-25T03:04:02.804Z",
+  "lastUpdated": "2026-12-26T07:10:10.023Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 136200,
+    "totalPortfolioWorth": 139000,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 67,
+    "productCount": 68,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -647,6 +647,14 @@
         "estimatedWorth": 2600,
         "type": "Free, open-source (AGPL-3.0-or-later) Windows 10/11 x64 dual Markdown/WYSIWYG note-taking & to-do suite with E2EE, KaTeX, Mermaid, OCR, PDF viewer & revision history (Version-2026.12.25 EXE)",
         "status": "Live"
+      },
+      {
+        "name": "SGSS Keys Vault",
+        "repo": "Walusimbi-Leon/SGSS-Keys-Vault",
+        "url": "https://github.com/Walusimbi-Leon/SGSS-Keys-Vault/releases/latest",
+        "estimatedWorth": 2800,
+        "type": "Free, open-source (GPL-2.0 / GPL-3.0) offline Windows x64 .kdbx (KDBX 3.1/4) password manager & encrypted keys vault with AES-256/Twofish/ChaCha20, Argon2d/Argon2id, Windows Hello, TOTP, Auto-Type, browser/passkey & SSH agent integration, health reports & CLI (Version-2026.12.26 EXE, 35.57 MB)",
+        "status": "Live"
       }
     ]
   },
@@ -753,6 +761,12 @@
         "category": "Windows App",
         "name": "SGSS Notepad (Windows)",
         "worth": 2600
+      },
+      {
+        "date": "2026-12-25",
+        "category": "Windows App",
+        "name": "SGSS Keys Vault",
+        "worth": 2800
       }
     ]
   }
