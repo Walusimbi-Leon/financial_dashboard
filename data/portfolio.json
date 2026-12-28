@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-26T08:56:53.388Z",
+  "lastUpdated": "2026-12-28T20:01:43.058Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 140800,
+    "totalPortfolioWorth": 143200,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 69,
+    "productCount": 70,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -663,6 +663,14 @@
         "estimatedWorth": 2800,
         "type": "Free, open-source (GPL-2.0 / GPL-3.0) offline Windows x64 .kdbx (KDBX 3.1/4) password manager & encrypted keys vault with AES-256/Twofish/ChaCha20, Argon2d/Argon2id, Windows Hello, TOTP, Auto-Type, browser/passkey & SSH agent integration, health reports & CLI (Version-2026.12.26 EXE, 35.57 MB)",
         "status": "Live"
+      },
+      {
+        "name": "Screen Mirror Cast",
+        "repo": "Walusimbi-Leon/Screen-Mirror-Cast",
+        "url": "https://github.com/Walusimbi-Leon/Screen-Mirror-Cast/releases/latest",
+        "estimatedWorth": 2400,
+        "type": "Free, open-source (Apache-2.0) low-latency Windows x64 Android screen mirroring & remote control suite (USB/TCP-IP, 30-120 fps D3D11VA H.264/H.265/AV1, Opus/AAC/FLAC/RAW audio forwarding, HID/OTG control, virtual displays, camera mirroring, MP4/MKV recording & signed installer, Version-2026.12.28 EXE, 10.32 MB)",
+        "status": "Live"
       }
     ]
   },
@@ -781,6 +789,12 @@
         "category": "Android App",
         "name": "Keys Vault",
         "worth": 1800
+      },
+      {
+        "date": "2026-12-28",
+        "category": "Windows App",
+        "name": "Screen Mirror Cast",
+        "worth": 2400
       }
     ]
   }
