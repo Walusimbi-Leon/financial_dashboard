@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-28T20:01:43.058Z",
+  "lastUpdated": "2026-12-29T01:13:26.427Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 143200,
+    "totalPortfolioWorth": 147800,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 70,
+    "productCount": 72,
     "bookBreakdown": {
       "totalPublished": 13,
       "amazonCount": 2,
@@ -605,6 +605,14 @@
         "estimatedWorth": 1800,
         "type": "Free, open-source (GPL-3.0) offline Android KeePass .kdb/.kdbx (3.1/4.x) password & passkey manager with AES-256/Twofish/ChaCha20, Argon2d/Argon2id, biometric unlock, native Autofill & Passkeys, Magikeyboard, TOTP/HOTP 2FA & zero internet permission (Version-2026.12.26 APK, 16.40 MB)",
         "status": "Live"
+      },
+      {
+        "name": "Free Remote Connect (Android)",
+        "repo": "Walusimbi-Leon/Free-Remote-Connect-Android",
+        "url": "https://github.com/Walusimbi-Leon/Free-Remote-Connect-Android/releases/latest",
+        "estimatedWorth": 1800,
+        "type": "Free, open-source (AGPL-3.0) Android Rust/Flutter remote desktop & screen-sharing client with touch/trackpad control, file transfer, voice/chat/audio, 2FA, privacy indicators, E2E TLS/NaCl encryption & self-hosting (Version-2026.12.29 APK, 28.32 MB)",
+        "status": "Live"
       }
     ],
     "windowsApps": [
@@ -670,6 +678,14 @@
         "url": "https://github.com/Walusimbi-Leon/Screen-Mirror-Cast/releases/latest",
         "estimatedWorth": 2400,
         "type": "Free, open-source (Apache-2.0) low-latency Windows x64 Android screen mirroring & remote control suite (USB/TCP-IP, 30-120 fps D3D11VA H.264/H.265/AV1, Opus/AAC/FLAC/RAW audio forwarding, HID/OTG control, virtual displays, camera mirroring, MP4/MKV recording & signed installer, Version-2026.12.28 EXE, 10.32 MB)",
+        "status": "Live"
+      },
+      {
+        "name": "Free Remote Connect (Windows)",
+        "repo": "Walusimbi-Leon/Free-Remote-Connect-Windows",
+        "url": "https://github.com/Walusimbi-Leon/Free-Remote-Connect-Windows/releases/latest",
+        "estimatedWorth": 2800,
+        "type": "Free, open-source (AGPL-3.0) Windows x64 Rust/Flutter remote desktop & support suite with VP8/VP9/AV1/H.264/H.265 hardware codecs, unattended access + 2FA, UAC/service support, virtual display, file transfer, audio/chat, TCP tunneling, E2E TLS/NaCl encryption & self-hosting (Version-2026.12.29 EXE, 23.80 MB)",
         "status": "Live"
       }
     ]
@@ -795,6 +811,18 @@
         "category": "Windows App",
         "name": "Screen Mirror Cast",
         "worth": 2400
+      },
+      {
+        "date": "2026-12-28",
+        "category": "Windows App",
+        "name": "Free Remote Connect (Windows)",
+        "worth": 2800
+      },
+      {
+        "date": "2026-12-28",
+        "category": "Android App",
+        "name": "Free Remote Connect (Android)",
+        "worth": 1800
       }
     ]
   }
