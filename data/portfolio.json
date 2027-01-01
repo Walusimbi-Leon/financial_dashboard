@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2027-01-01T08:46:56.970Z",
+  "lastUpdated": "2027-01-01T10:27:18.374Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 157600,
+    "totalPortfolioWorth": 159000,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 78,
+    "productCount": 79,
     "bookBreakdown": {
-      "totalPublished": 17,
+      "totalPublished": 18,
       "amazonCount": 2,
-      "youbooksCount": 16,
+      "youbooksCount": 17,
       "youtubeFreeCount": 5,
       "unpublishedExcluded": true
     },
@@ -253,6 +253,14 @@
         "url": "https://youbooks.walusimbileon1.workers.dev",
         "estimatedWorth": 1400,
         "type": "Psychology & Philosophy · 53K+ words · 10 parts & 42 chapters covering human emotion · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "The Architecture of Stillness",
+        "repo": "Walusimbi-Leon/architecture-of-stillness",
+        "url": "https://youbooks.walusimbileon1.workers.dev",
+        "estimatedWorth": 1400,
+        "type": "Philosophy & Stoicism · 54K+ words · 33 chapters across 8 parts & epilogue · YouBooks Edition",
         "status": "YouBooks Live"
       }
     ],
@@ -756,6 +764,12 @@
         "date": "2027-01-01",
         "category": "Book",
         "name": "The Atlas of Human Feeling",
+        "worth": 1400
+      },
+      {
+        "date": "2027-01-01",
+        "category": "Book",
+        "name": "The Architecture of Stillness",
         "worth": 1400
       }
     ]
