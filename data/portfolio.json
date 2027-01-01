@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2027-01-01T06:19:49.479Z",
+  "lastUpdated": "2027-01-01T07:36:44.731Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 154800,
+    "totalPortfolioWorth": 156200,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 76,
+    "productCount": 77,
     "bookBreakdown": {
-      "totalPublished": 15,
+      "totalPublished": 16,
       "amazonCount": 2,
-      "youbooksCount": 14,
+      "youbooksCount": 15,
       "youtubeFreeCount": 5,
       "unpublishedExcluded": true
     },
@@ -237,6 +237,14 @@
         "url": "https://youbooks.walusimbileon1.workers.dev",
         "estimatedWorth": 1400,
         "type": "Survival Guide · 52K+ words · 30 missions across 6 tiers with X/Y/Z coordinates & Field Companion · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "The Architecture of Thought",
+        "repo": "Walusimbi-Leon/the-architecture-of-thought",
+        "url": "https://youbooks.walusimbileon1.workers.dev",
+        "estimatedWorth": 1400,
+        "type": "Philosophy · 55K+ words · 30 chapters, portraits, dialogues, interludes & 8 Field Studios · YouBooks Edition",
         "status": "YouBooks Live"
       }
     ],
@@ -878,6 +886,12 @@
         "date": "2026-12-31",
         "category": "Book",
         "name": "Minecraft Overtaken",
+        "worth": 1400
+      },
+      {
+        "date": "2026-12-31",
+        "category": "Book",
+        "name": "The Architecture of Thought",
         "worth": 1400
       }
     ]
