@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2027-01-01T07:36:44.731Z",
+  "lastUpdated": "2027-01-01T08:46:56.970Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 156200,
+    "totalPortfolioWorth": 157600,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 77,
+    "productCount": 78,
     "bookBreakdown": {
-      "totalPublished": 16,
+      "totalPublished": 17,
       "amazonCount": 2,
-      "youbooksCount": 15,
+      "youbooksCount": 16,
       "youtubeFreeCount": 5,
       "unpublishedExcluded": true
     },
@@ -245,6 +245,14 @@
         "url": "https://youbooks.walusimbileon1.workers.dev",
         "estimatedWorth": 1400,
         "type": "Philosophy · 55K+ words · 30 chapters, portraits, dialogues, interludes & 8 Field Studios · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "The Atlas of Human Feeling",
+        "repo": "Walusimbi-Leon/atlas-of-feeling",
+        "url": "https://youbooks.walusimbileon1.workers.dev",
+        "estimatedWorth": 1400,
+        "type": "Psychology & Philosophy · 53K+ words · 10 parts & 42 chapters covering human emotion · YouBooks Edition",
         "status": "YouBooks Live"
       }
     ],
@@ -732,8 +740,8 @@
   },
   "monthlyGoal": {
     "target": 75000,
-    "month": "2026-12",
-    "monthLabel": "December 2026",
+    "month": "2027-01",
+    "monthLabel": "January 2027",
     "currency": "USD",
     "eligibleCategories": [
       "Books",
@@ -745,155 +753,172 @@
     "note": "Monthly target of $75,000 added toward net worth. Updated whenever new books, games, websites, Android apps, or Windows apps are reported.",
     "entries": [
       {
-        "date": "2026-12-20",
-        "category": "Android App",
-        "name": "SGSS Voice Recorder",
-        "worth": 900
-      },
-      {
-        "date": "2026-12-21",
-        "category": "Android App",
-        "name": "SGSS Video Player",
-        "worth": 1100
-      },
-      {
-        "date": "2026-12-21",
-        "category": "Android App",
-        "name": "Audio Equalizer",
-        "worth": 1200
-      },
-      {
-        "date": "2026-12-21",
-        "category": "Android App",
-        "name": "SGSS Calculator",
-        "worth": 700
-      },
-      {
-        "date": "2026-12-22",
-        "category": "Windows App",
-        "name": "SGSS Screen Capture",
-        "worth": 2800
-      },
-      {
-        "date": "2026-12-22",
-        "category": "Windows App",
-        "name": "SGSS Video Editor",
-        "worth": 2600
-      },
-      {
-        "date": "2026-12-22",
-        "category": "Windows App",
-        "name": "SGSS Media Player",
-        "worth": 2400
-      },
-      {
-        "date": "2026-12-23",
-        "category": "Windows App",
-        "name": "SGSS Dev Toolbox",
-        "worth": 2500
-      },
-      {
-        "date": "2026-12-23",
-        "category": "Windows App",
-        "name": "SGSS Share App",
-        "worth": 2200
-      },
-      {
-        "date": "2026-12-23",
-        "category": "Android App",
-        "name": "SGSS Share App (Android)",
-        "worth": 1000
-      },
-      {
-        "date": "2026-12-24",
-        "category": "Android App",
-        "name": "SGSS Image Studio",
-        "worth": 2200
-      },
-      {
-        "date": "2026-12-24",
-        "category": "Android App",
-        "name": "SGSS Books Reader",
-        "worth": 1800
-      },
-      {
-        "date": "2026-12-24",
-        "category": "Android App",
-        "name": "SGSS Authenticator",
-        "worth": 1400
-      },
-      {
-        "date": "2026-12-24",
-        "category": "Android App",
-        "name": "SGSS Notepad (Android)",
-        "worth": 1400
-      },
-      {
-        "date": "2026-12-24",
-        "category": "Windows App",
-        "name": "SGSS Notepad (Windows)",
-        "worth": 2600
-      },
-      {
-        "date": "2026-12-25",
-        "category": "Windows App",
-        "name": "SGSS Keys Vault",
-        "worth": 2800
-      },
-      {
-        "date": "2026-12-26",
-        "category": "Android App",
-        "name": "Keys Vault",
-        "worth": 1800
-      },
-      {
-        "date": "2026-12-28",
-        "category": "Windows App",
-        "name": "Screen Mirror Cast",
-        "worth": 2400
-      },
-      {
-        "date": "2026-12-28",
-        "category": "Windows App",
-        "name": "Free Remote Connect (Windows)",
-        "worth": 2800
-      },
-      {
-        "date": "2026-12-28",
-        "category": "Android App",
-        "name": "Free Remote Connect (Android)",
-        "worth": 1800
-      },
-      {
-        "date": "2026-12-28",
-        "category": "Windows App",
-        "name": "Clipboard Master",
-        "worth": 2000
-      },
-      {
-        "date": "2026-12-29",
-        "category": "Windows App",
-        "name": "Terminal Console",
-        "worth": 2400
-      },
-      {
-        "date": "2026-12-31",
+        "date": "2027-01-01",
         "category": "Book",
-        "name": "The Life of IShowSpeed",
-        "worth": 1200
-      },
-      {
-        "date": "2026-12-31",
-        "category": "Book",
-        "name": "Minecraft Overtaken",
-        "worth": 1400
-      },
-      {
-        "date": "2026-12-31",
-        "category": "Book",
-        "name": "The Architecture of Thought",
+        "name": "The Atlas of Human Feeling",
         "worth": 1400
       }
     ]
-  }
+  },
+  "monthlyGoalHistory": [
+    {
+      "month": "2026-12",
+      "monthLabel": "December 2026",
+      "target": 75000,
+      "achieved": 46800,
+      "percent": 62,
+      "entries": [
+        {
+          "date": "2026-12-20",
+          "category": "Android App",
+          "name": "SGSS Voice Recorder",
+          "worth": 900
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Android App",
+          "name": "SGSS Video Player",
+          "worth": 1100
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Android App",
+          "name": "Audio Equalizer",
+          "worth": 1200
+        },
+        {
+          "date": "2026-12-21",
+          "category": "Android App",
+          "name": "SGSS Calculator",
+          "worth": 700
+        },
+        {
+          "date": "2026-12-22",
+          "category": "Windows App",
+          "name": "SGSS Screen Capture",
+          "worth": 2800
+        },
+        {
+          "date": "2026-12-22",
+          "category": "Windows App",
+          "name": "SGSS Video Editor",
+          "worth": 2600
+        },
+        {
+          "date": "2026-12-22",
+          "category": "Windows App",
+          "name": "SGSS Media Player",
+          "worth": 2400
+        },
+        {
+          "date": "2026-12-23",
+          "category": "Windows App",
+          "name": "SGSS Dev Toolbox",
+          "worth": 2500
+        },
+        {
+          "date": "2026-12-23",
+          "category": "Windows App",
+          "name": "SGSS Share App",
+          "worth": 2200
+        },
+        {
+          "date": "2026-12-23",
+          "category": "Android App",
+          "name": "SGSS Share App (Android)",
+          "worth": 1000
+        },
+        {
+          "date": "2026-12-24",
+          "category": "Android App",
+          "name": "SGSS Image Studio",
+          "worth": 2200
+        },
+        {
+          "date": "2026-12-24",
+          "category": "Android App",
+          "name": "SGSS Books Reader",
+          "worth": 1800
+        },
+        {
+          "date": "2026-12-24",
+          "category": "Android App",
+          "name": "SGSS Authenticator",
+          "worth": 1400
+        },
+        {
+          "date": "2026-12-24",
+          "category": "Android App",
+          "name": "SGSS Notepad (Android)",
+          "worth": 1400
+        },
+        {
+          "date": "2026-12-24",
+          "category": "Windows App",
+          "name": "SGSS Notepad (Windows)",
+          "worth": 2600
+        },
+        {
+          "date": "2026-12-25",
+          "category": "Windows App",
+          "name": "SGSS Keys Vault",
+          "worth": 2800
+        },
+        {
+          "date": "2026-12-26",
+          "category": "Android App",
+          "name": "Keys Vault",
+          "worth": 1800
+        },
+        {
+          "date": "2026-12-28",
+          "category": "Windows App",
+          "name": "Screen Mirror Cast",
+          "worth": 2400
+        },
+        {
+          "date": "2026-12-28",
+          "category": "Windows App",
+          "name": "Free Remote Connect (Windows)",
+          "worth": 2800
+        },
+        {
+          "date": "2026-12-28",
+          "category": "Android App",
+          "name": "Free Remote Connect (Android)",
+          "worth": 1800
+        },
+        {
+          "date": "2026-12-28",
+          "category": "Windows App",
+          "name": "Clipboard Master",
+          "worth": 2000
+        },
+        {
+          "date": "2026-12-29",
+          "category": "Windows App",
+          "name": "Terminal Console",
+          "worth": 2400
+        },
+        {
+          "date": "2026-12-31",
+          "category": "Book",
+          "name": "The Life of IShowSpeed",
+          "worth": 1200
+        },
+        {
+          "date": "2026-12-31",
+          "category": "Book",
+          "name": "Minecraft Overtaken",
+          "worth": 1400
+        },
+        {
+          "date": "2026-12-31",
+          "category": "Book",
+          "name": "The Architecture of Thought",
+          "worth": 1400
+        }
+      ]
+    }
+  ]
 }
