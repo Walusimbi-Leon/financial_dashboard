@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-31T15:16:44.920Z",
+  "lastUpdated": "2027-01-01T06:19:49.479Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 153400,
+    "totalPortfolioWorth": 154800,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 75,
+    "productCount": 76,
     "bookBreakdown": {
-      "totalPublished": 14,
+      "totalPublished": 15,
       "amazonCount": 2,
-      "youbooksCount": 13,
+      "youbooksCount": 14,
       "youtubeFreeCount": 5,
       "unpublishedExcluded": true
     },
@@ -229,6 +229,14 @@
         "url": "https://youbooks.walusimbileon1.workers.dev",
         "estimatedWorth": 1200,
         "type": "26-chapter independent biography of Darren Jason Watkins Jr. (IShowSpeed) — live on YouBooks (TXT + Marketing cover) with 4-part audiobook pipeline",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "Minecraft Overtaken",
+        "repo": "Walusimbi-Leon/minecraft-overtaken",
+        "url": "https://youbooks.walusimbileon1.workers.dev",
+        "estimatedWorth": 1400,
+        "type": "Survival Guide · 52K+ words · 30 missions across 6 tiers with X/Y/Z coordinates & Field Companion · YouBooks Edition",
         "status": "YouBooks Live"
       }
     ],
@@ -865,6 +873,12 @@
         "category": "Book",
         "name": "The Life of IShowSpeed",
         "worth": 1200
+      },
+      {
+        "date": "2026-12-31",
+        "category": "Book",
+        "name": "Minecraft Overtaken",
+        "worth": 1400
       }
     ]
   }
