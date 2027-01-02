@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2027-01-01T10:27:18.374Z",
+  "lastUpdated": "2027-01-02T14:20:21.769Z",
   "currency": "USD",
   "summary": {
-    "totalPortfolioWorth": 159000,
+    "totalPortfolioWorth": 160400,
     "currentMonthlySpend": 0,
     "lifetimeRevenue": 0,
-    "productCount": 79,
+    "productCount": 80,
     "bookBreakdown": {
-      "totalPublished": 18,
+      "totalPublished": 19,
       "amazonCount": 2,
-      "youbooksCount": 17,
+      "youbooksCount": 18,
       "youtubeFreeCount": 5,
       "unpublishedExcluded": true
     },
@@ -261,6 +261,14 @@
         "url": "https://youbooks.walusimbileon1.workers.dev",
         "estimatedWorth": 1400,
         "type": "Philosophy & Stoicism · 54K+ words · 33 chapters across 8 parts & epilogue · YouBooks Edition",
+        "status": "YouBooks Live"
+      },
+      {
+        "name": "Attack on Titan: The Complete Companion",
+        "repo": "Walusimbi-Leon1/attack-on-titan",
+        "url": "https://youbooks.walusimbileon1.workers.dev",
+        "estimatedWorth": 1400,
+        "type": "Anime & Cultural Guide · 60K+ words · 15 chapters + 30 iconic quotes · YouBooks Edition",
         "status": "YouBooks Live"
       }
     ],
@@ -770,6 +778,12 @@
         "date": "2027-01-01",
         "category": "Book",
         "name": "The Architecture of Stillness",
+        "worth": 1400
+      },
+      {
+        "date": "2027-01-02",
+        "category": "Book",
+        "name": "Attack on Titan: The Complete Companion",
         "worth": 1400
       }
     ]
